@@ -33,7 +33,7 @@ export const Works = () => {
           {/* 1. TOP LEFT */}
           <WorkCard
             className="md:col-span-2 md:rounded-tl-2xl"
-            title="Mouvement E.Leclerc"
+            title="Voyages E.Leclerc"
             category={t('categories.travelAgency')}
             logo={<Logo name="Leclerc" role="img" aria-label="E.Leclerc" className="w-28 h-auto" />}
             imageSrc="/assets/works/voyages-leclerc.jpg"
