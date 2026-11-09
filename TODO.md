@@ -5,7 +5,7 @@ Things set aside while building the v2 of the portfolio (`feat/portfolio-v2`).
 ## SEO and sharing
 
 - [ ] **LinkedIn URL**: add it to `PROFILES` in `src/data/site.ts` (schema.org `sameAs`).
-- [ ] **Social links**: the contact card icons (X, LinkedIn, GitHub, Slack) still point to `#`.
+- [ ] **Social links**: the contact card icons (X, LinkedIn, GitHub) still point to `#`.
 - [ ] **Share image** (Open Graph, 1200 × 630 px): provide one, or compose a simple one
       (logo + name over the starry sky), then add it to the metadata.
 - [ ] **Review the new copy** in `messages/fr.json` and `messages/en.json`:
@@ -21,7 +21,7 @@ Things set aside while building the v2 of the portfolio (`feat/portfolio-v2`).
 - [ ] Experience highlights: add concrete results where possible (figures, scope, impact),
       e.g. for E.Leclerc / Voyages E.Leclerc (`Experience.items.*.highlights`).
 - [ ] Experience stack tags: check the tools listed per position (`stack` in `src/data/experience.ts`).
-- [ ] Resume and portfolio PDFs to link from the Who I Am buttons.
+- [ ] Resume PDF to link from the Who I Am button.
 - [x] Legal notice page (`/mentions-legales`, `/en/legal-notice`), published as a private
       individual (no address shown, LCEN art. 6-III-2).
   - [ ] **Hosting provider**: fill `HOSTING` in `src/data/site.ts` once chosen (name,
