@@ -37,7 +37,7 @@ const linkClass = 'underline underline-offset-2 text-zinc-300 hover:text-white t
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="flex flex-col gap-3">
-    <h2 className="text-xl font-bold text-[#ebedf0]">{title}</h2>
+    <h2 className="text-xl font-bold text-heading">{title}</h2>
     {children}
   </section>
 );
@@ -76,7 +76,7 @@ export default async function LegalPage({ params }: PageParams) {
             <span className="relative top-px">{t('back')}</span>
           </Link>
 
-          <h1 className="mt-12 md:mt-16 text-5xl md:text-7xl font-black text-[#ebedf0] tracking-tight">{t('title')}</h1>
+          <h1 className="mt-12 md:mt-16 text-5xl md:text-7xl font-black text-heading tracking-tight">{t('title')}</h1>
           <p className="mt-4 text-sm text-zinc-400">{t('updated')}</p>
 
           <div className="mt-12 md:mt-16 flex flex-col gap-10 md:gap-12">

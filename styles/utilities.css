@@ -3,4 +3,45 @@
    Custom utility classes for Tailwind
    ================================================ */
 
-@layer utilities {}
+/* --- TYPE STYLES ---
+   The design system's repeated text styles (same names, "type-" prefix:
+   a "text-" one would be taken for a size or a color by tailwind-merge,
+   which then drops the other). Typography only: the color stays a class
+   of its own (type-display text-heading) */
+
+/* Section titles: display-xl from xl (96px), display-lg from md (72px),
+   phones scaled to the width (36 to 60px) */
+@utility type-display {
+  font-size: clamp(2.25rem, 12vw, 3.75rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+
+  @variant md {
+    font-size: var(--text-7xl);
+  }
+
+  @variant xl {
+    font-size: var(--text-8xl);
+  }
+}
+
+/* Section sub-headings ("Trusted by"): 24px, 30px from md */
+@utility type-heading-lg {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 700;
+
+  @variant md {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+  }
+}
+
+/* Small uppercase headings ("How I work"), step numbers */
+@utility type-eyebrow {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

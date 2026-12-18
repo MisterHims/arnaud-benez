@@ -11,7 +11,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-white/5 bg-[#010101]">
+    <footer className="w-full border-t border-white/5 bg-footer-ground">
       <SectionShell variant="contained" withSpacing={false} className="py-5">
         <BlockContent colSpan={12}>
           {/* Copyright and legal notice on the left, language choice on the right */}

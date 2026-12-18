@@ -61,6 +61,40 @@
   --color-gray-950: oklch(13% 0.0050 257);
 }
 
+/* --- TEXT LEVELS AND GROUNDS ---
+   Named as in the design system (claude.ai Design System "Arnaud Benez"),
+   so a mockup and the code share one vocabulary: its token "text-heading"
+   is the class text-heading here. One exception: HeroUI already owns
+   "muted" (its components' secondary text), so the design system's
+   text-muted is text-soft here */
+@theme {
+  /* Text, brightest to quietest, one notch apart. All pass 4.5:1 on the
+     page background, card-ground and field-ground. Pure white is "white" */
+  --color-heading: #ebedf0;     /* Section, card and step titles, form labels */
+  --color-company: #dcdfe4;     /* Company name under an experience role */
+  --color-strong: #dbdee3;      /* Contact card lines (email, website, location) */
+  --color-body: #d0d4da;        /* Summary paragraphs, CTA lead-ins */
+  --color-secondary: #bec3ca;   /* Section sub-headings ("Trusted by"), contact card role */
+  --color-soft: #b3b9c0;        /* Card descriptions (design system: text-muted) */
+  --color-bullet: #afb5bd;      /* Experience highlights, a notch below the summary */
+  --color-tertiary: #a2a9b2;    /* Chips at rest, "Learn more" toggles, work card CTA */
+  --color-quiet: #9aa1aa;       /* Form pitch, "Required" note */
+  --color-placeholder: #808790; /* Field placeholders (5:1 on field-ground) */
+
+  /* Grounds, darker than the page so glowing frames read */
+  --color-card-ground: #040506;         /* Service and work cards: the darkest panel */
+  --color-card-gradient-top: #101215;   /* Skills tile gradient, top-left stop */
+  --color-field-ground: #121417;        /* Form fields, contact card top-left (opaque: stars pass behind) */
+  --color-contact-card-bottom: #090a0c; /* Contact card gradient, bottom-right stop */
+  --color-menu-ground: #07080a;         /* Full-screen mobile menu */
+  --color-footer-ground: #010101;       /* Footer, a hair off black so its top border reads */
+  --color-skills-offset: #0a0c0f;       /* Focus ring offset inside the skills grid */
+
+  /* Solid lines (opaque, so the logo pattern doesn't show through) */
+  --color-divider: #1b1d20;     /* Between method steps */
+  --color-chip-border: #24282c; /* Tags on cards */
+}
+
 /* HeroUI's dark surfaces (page background, cards, overlays) were slightly
    violet (hue 286): same lightness, same subtle slate as the rest */
 :root.dark {

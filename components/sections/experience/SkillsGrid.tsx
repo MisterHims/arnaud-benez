@@ -28,7 +28,7 @@ const SkillCard = ({ title, icons, className }: SkillCategoryProps) => {
   };
 
   return (
-  <div className={cn('relative group rounded-xl bg-linear-to-br from-[#101215] to-[#040506] grow sm:grow-0', className)}>
+  <div className={cn('relative group rounded-xl bg-linear-to-br from-card-gradient-top to-card-ground grow sm:grow-0', className)}>
     <div
       className="absolute inset-0 rounded-xl pointer-events-none z-20"
       style={{
@@ -57,7 +57,7 @@ const SkillCard = ({ title, icons, className }: SkillCategoryProps) => {
             <Tooltip delay={0}>
               {/* Name also as visually hidden text (screen readers, search
                   engines) and a visible ring on keyboard focus */}
-              <Tooltip.Trigger className="cursor-help rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0c0f]">
+              <Tooltip.Trigger className="cursor-help rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-skills-offset">
                 <span className="sr-only">{iconName}</span>
                 <div className="size-7 sm:size-8 compact:size-7 flex items-center justify-center">
                   <Logo

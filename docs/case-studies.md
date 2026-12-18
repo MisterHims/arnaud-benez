@@ -47,16 +47,16 @@ emailing, éléments de la nouvelle identité.]
 **Accroche.** Co-fonder une start-up et concevoir son produit de bout en bout : Questix,
 un gestionnaire de campagnes de jeu de rôle assisté par IA.
 
-**Contexte.** CloudCastle, société co-fondée en 2024 pour créer Questix, qui aide les
-maîtres du jeu à organiser leurs parties, les préparer et gérer l'univers (le lore) de
-leurs campagnes. Alpha prévue prochainement.
+**Contexte.** Questix, projet co-fondé en juillet 2023, aide les maîtres du jeu à
+organiser leurs parties, les préparer et gérer l'univers (le lore) de leurs campagnes.
+La société qui le portera, CloudCastle, est en cours de création. Alpha prévue prochainement.
 
 **Rôle.** Co-fondateur, product designer et développeur front-end. Mon associé gère le
 back-end et l'infrastructure (CI/CD) ; je prends tout le reste.
 
 **Ce que j'ai fait.**
 
-- Gestion de projet et administration de la société.
+- Gestion de projet et création de la société.
 - Product design : parcours, fonctionnalités, maquettes de l'application (Claude Design).
 - Identité visuelle et ligne graphique du produit.
 - Front-end de l'application web en Next.js, jusqu'au détail (validation des

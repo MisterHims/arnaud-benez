@@ -140,8 +140,8 @@
     "items": {
       "cloudcastle": {
         "role": "Co-fondateur",
-        "description": "Co-fondation de CloudCastle pour créer Questix, un gestionnaire de campagnes de jeu de rôle assisté par IA. Alpha prévue prochainement.",
-        "highlights": ["Gestion de projet et administration de la société", "Product design, identité visuelle et maquettes de l’application", "Front-end de l’application web (Next.js), jusqu’à la validation des formulaires", "Outils intelligents pour organiser les parties, les préparer et gérer le lore"]
+        "description": "Co-fondation de Questix, un gestionnaire de campagnes de jeu de rôle assisté par IA (société CloudCastle en cours de création).",
+        "highlights": ["Gestion de projet et création de la société", "Product design, identité visuelle et maquettes de l’application", "Front-end de l’application web (Next.js), jusqu’à la validation des formulaires", "Outils intelligents pour organiser les parties, les préparer et gérer le lore"]
       },
       "heroui": {
         "role": "Contributeur front-end",

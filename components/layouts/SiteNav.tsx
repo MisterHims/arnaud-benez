@@ -211,7 +211,7 @@ export const SiteNav = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.25 }}
-            className="md:hidden fixed inset-0 z-45 bg-[#07080a] pt-20 flex flex-col"
+            className="md:hidden fixed inset-0 z-45 bg-menu-ground pt-20 flex flex-col"
           >
             <nav aria-label={t('Nav.label')} className="flex-1 flex flex-col">
               <div className="flex-1 flex flex-col justify-center px-6 md:px-10">
