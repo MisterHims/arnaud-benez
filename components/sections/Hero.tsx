@@ -90,6 +90,22 @@ const hasLandedThisSession = () => {
   }
 };
 
+/**
+ * The home page itself was just reloaded (F5, Ctrl+Shift+R): a new visit, the
+ * journey plays again. sessionStorage survives a reload, and the landing
+ * memory is only meant for coming back from another page. Checked on the
+ * hero's first mount in the document only: later mounts are in-site
+ * navigations (back from the legal page).
+ */
+let heroMountedInDocument = false;
+const isHomeReload = () => {
+  const firstMount = !heroMountedInDocument;
+  heroMountedInDocument = true;
+  if (!firstMount) return false;
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type === 'reload' && new URL(nav.name).pathname === window.location.pathname;
+};
+
 interface HeroProps {
   /**
    * Start on the planet, without the journey: the visitor opened a section
@@ -211,8 +227,15 @@ export const Hero = ({ startLanded = false }: HeroProps) => {
 
   // Already landed earlier in this visit: start on the planet, no journey
   useLayoutEffect(() => {
+    const reloaded = isHomeReload();
     if (startLanded) {
       rememberLanding(true);
+      return;
+    }
+    if (reloaded) {
+      // From the top: the browser would restore the scroll mid-journey
+      rememberLanding(false);
+      window.scrollTo(0, 0);
       return;
     }
     if (!hasLandedThisSession()) return;

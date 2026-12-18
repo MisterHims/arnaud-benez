@@ -57,8 +57,10 @@ export default async function LocaleLayout({
 
   return (
     // The whole site is designed dark: the theme is fixed, whatever the
-    // visitor's system preference (HeroUI reads the "dark" class)
-    <html lang={locale} className="dark" style={{ colorScheme: 'dark' }}>
+    // visitor's system preference (HeroUI reads the "dark" class).
+    // suppressHydrationWarning: browser extensions add their own classes to
+    // <html> before React loads (this element only, not its children)
+    <html lang={locale} className="dark" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <body className={`${inter.variable} ${robotoMono.variable} font-sans antialiased`}>
         <NextIntlClientProvider>
           {children}
