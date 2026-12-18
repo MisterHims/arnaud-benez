@@ -89,7 +89,7 @@ export const ContactCard = () => {
     >
 
       {/* 2. LA CARTE */}
-      <Card className="flex flex-col h-full bg-linear-to-br from-[#121417] to-[#090a0c] border-3 border-white/10 p-6 sm:p-8 rounded-xl relative z-10 overflow-hidden justify-between gap-7 xl:gap-9.5">
+      <Card className="flex flex-col h-full bg-linear-to-br from-field-ground to-contact-card-bottom border-3 border-white/10 p-6 sm:p-8 rounded-xl relative z-10 overflow-hidden justify-between gap-7 xl:gap-9.5">
 
         {/* Logo pattern (the one closing What I Do), faint, in the top right
             corner only: fills the empty area across from the triangle,
@@ -162,7 +162,7 @@ export const ContactCard = () => {
                 fit, the second one wraps under the first and the "|" goes:
                 each role carries a leading separator, and the 1rem of
                 negative margin, clipped, hides the one starting a line */}
-            <span className="block overflow-hidden text-[#bec3ca] text-sm lg:max-xl:text-xs uppercase tracking-wide font-extralight">
+            <span className="block overflow-hidden text-secondary text-sm lg:max-xl:text-xs uppercase tracking-wide font-extralight">
               <span className="flex flex-wrap -ml-4">
                 {t('roles').split('|').map((role) => (
                   <span key={role} className="whitespace-nowrap before:content-['|'] before:inline-block before:w-4 before:text-center">
@@ -181,7 +181,7 @@ export const ContactCard = () => {
               from their own webmail, where mailto opens nothing useful) */}
           {/* Phones (all three lines): the text scales with the width and the
               gaps tighten, so the address always shows in full by the button */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[#dbdee3] text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
+          <div className="flex items-center gap-3 sm:gap-4 text-strong text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
             <Icon name="Mail" size={20} className="shrink-0" />
             <a
               href={`mailto:${EMAIL}`}
@@ -210,13 +210,13 @@ export const ContactCard = () => {
           </div>
 
           {/* WEBSITE */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[#dbdee3] text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
+          <div className="flex items-center gap-3 sm:gap-4 text-strong text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
             <Icon name="LaptopPhone" size={20} className="shrink-0" />
             <span className="font-light sm:tracking-wide truncate">www.arnaud-benez.net</span>
           </div>
 
           {/* LOCATION */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[#dbdee3] text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
+          <div className="flex items-center gap-3 sm:gap-4 text-strong text-[min(16px,3.9vw)] sm:text-base lg:max-xl:text-sm pl-1">
             <Icon name="LocationUser" size={20} className="shrink-0" />
             <span className="font-light sm:tracking-wide">{t('location')}</span>
           </div>
@@ -230,17 +230,17 @@ export const ContactCard = () => {
 
           <div className="flex gap-8">
             {/* X (Twitter) */}
-            <a href="#" aria-label="X (Twitter)" className="-m-1 p-1 rounded-md text-[#dbdee3] hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
+            <a href="#" aria-label="X (Twitter)" className="-m-1 p-1 rounded-md text-strong hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
               <Icon name="NewTwitter" size={20} />
             </a>
 
             {/* LinkedIn */}
-            <a href="#" aria-label="LinkedIn" className="-m-1 p-1 rounded-md text-[#dbdee3] hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
+            <a href="#" aria-label="LinkedIn" className="-m-1 p-1 rounded-md text-strong hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
               <Icon name="Linkedin" size={20} />
             </a>
 
             {/* GitHub */}
-            <a href="#" aria-label="GitHub" className="-m-1 p-1 rounded-md text-[#dbdee3] hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
+            <a href="#" aria-label="GitHub" className="-m-1 p-1 rounded-md text-strong hover:text-white focus-visible:outline-2 focus-visible:outline-white/60 transition-colors">
               <Icon name="GitHub" size={20} />
             </a>
           </div>

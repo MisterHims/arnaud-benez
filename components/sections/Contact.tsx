@@ -28,7 +28,7 @@ export const Contact = () => {
 
           {/* 1. HEADER (Titre & Sous-titre) */}
           <BlockContent colSpan={12} className="mb-8 md:max-xl:mb-0 lg:col-span-12">
-            <h2 className='text-[clamp(2.25rem,12vw,3.75rem)] leading-none md:text-7xl xl:text-8xl font-black text-[#ebedf0] tracking-tight mb-4'>
+            <h2 className='type-display text-heading mb-4'>
               {t('title')}
             </h2>
             <p className="text-zinc-400 text-base xl:text-lg max-w-2xl font-light">
@@ -41,7 +41,7 @@ export const Contact = () => {
             <ContactCard />
             {/* 1024-1279px only: the form's pitch sits here, under the card
                 (the form column is too narrow for it beside the Send button) */}
-            <p className="hidden lg:max-xl:block mt-12 text-[#9aa1aa] text-base font-extralight leading-5.5">
+            <p className="hidden lg:max-xl:block mt-12 text-quiet text-base font-extralight leading-5.5">
               {t.rich('form.pitch', { br: () => <br /> })}
             </p>
           </BlockContent>

@@ -37,7 +37,7 @@ export const WhatIDo = () => {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className={cn('mt-8 flex-wrap items-center gap-x-6 gap-y-4', display)}
     >
-      <p className="text-[#d0d4da] font-[250]">{t('cta')}</p>
+      <p className="text-body font-[250]">{t('cta')}</p>
       <CustomButton
         variant="primary"
         size="lg"
@@ -83,7 +83,7 @@ export const WhatIDo = () => {
             text first. From xl, lowered so the title's cap height lines up
             with the top of the second (offset) column of cards */}
         <BlockContent isSticky className="order-1 lg:order-2 col-span-full md:col-span-full lg:col-span-1 lg:col-start-2 lg:row-start-1 max-w-[640px] xl:pt-[67px]">
-          <h2 className='text-[clamp(2.25rem,12vw,3.75rem)] leading-none md:text-7xl xl:text-8xl font-black text-[#ebedf0] tracking-tight text-balance mb-8'>
+          <h2 className='type-display text-heading text-balance mb-8'>
             {t('title')}
           </h2>
           {/* One positioning statement: the cards carry the details */}
@@ -93,19 +93,19 @@ export const WhatIDo = () => {
 
           {/* How I work: fills the sticky column while the cards scroll by */}
           <div className="mt-10 max-w-xl">
-            <h3 className="text-xs uppercase tracking-[0.12em] font-medium text-zinc-400 mb-2">
+            <h3 className="type-eyebrow font-medium text-zinc-400 mb-2">
               {t('methodTitle')}
             </h3>
             {/* Solid divider color (same look as 7% white on the background): a
                 translucent one let the logo pattern show through */}
-            <ol className="divide-y divide-[#1b1d20]">
+            <ol className="divide-y divide-divider">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex items-baseline gap-4 py-3">
                   <span aria-hidden="true" className="w-6 shrink-0 text-xs tabular-nums text-zinc-400 tracking-[0.12em]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <span className="block text-[15px] font-medium text-[#ebedf0]">{step.title}</span>
+                    <span className="block text-[15px] font-medium text-heading">{step.title}</span>
                     <span className="block text-sm font-[250] text-zinc-400 mt-0.5">{step.text}</span>
                   </div>
                 </li>

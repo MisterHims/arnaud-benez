@@ -82,7 +82,7 @@ export const TrustedBy = () => {
         style={{ background: 'radial-gradient(ellipse 55% 50% at 50% 58%, rgba(255,255,255,0.04), transparent 70%)' }}
       />
 
-      <h3 className="text-[#bec3ca] text-2xl md:text-3xl font-bold mb-14 md:mb-16 text-center px-4">
+      <h3 className="type-heading-lg text-secondary mb-14 md:mb-16 text-center px-4">
         {t('trustedBy')}
       </h3>
 

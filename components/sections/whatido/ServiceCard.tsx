@@ -97,7 +97,7 @@ export const ServiceCard = ({
 
       <div
         className={cn(
-          "relative flex flex-col grow bg-[#040506] rounded-[10px] overflow-hidden z-10",
+          "relative flex flex-col grow bg-card-ground rounded-[10px] overflow-hidden z-10",
           "h-full w-full"
         )}
       >
@@ -127,19 +127,19 @@ export const ServiceCard = ({
 
         <div className="flex flex-col grow z-10">
           <Card.Header className="px-5 pb-1.5 pt-0">
-            <h3 className='text-lg font-bold text-[#ebedf0]'>
+            <h3 className='text-lg font-bold text-heading'>
               {title}
             </h3>
           </Card.Header>
 
           <Card.Content className="px-5 py-1.5 overflow-visible">
-            <p className='text-[#b3b9c0] text-sm leading-relaxed font-light'>
+            <p className='text-soft text-sm leading-relaxed font-light'>
               {description}
             </p>
             {/* Details follow the summary (text with text) */}
             {details && (
               <Folded id={`${detailsId}-text`} isOpen={isExpanded}>
-                <p className='pt-3 text-[#b3b9c0] text-sm leading-relaxed font-light'>
+                <p className='pt-3 text-soft text-sm leading-relaxed font-light'>
                   {details}
                 </p>
               </Folded>
@@ -151,7 +151,7 @@ export const ServiceCard = ({
             {tags.length > 0 && (
               <div className='flex gap-2 flex-wrap'>
                 {tags.map((tag) => (
-                  <Chip key={tag} className="px-2.5 py-0.5 h-auto text-xs text-[#a2a9b2] border border-[#24282c] bg-white/5 font-light transition-colors duration-500 group-hover:text-[#d0d4da]">
+                  <Chip key={tag} className="px-2.5 py-0.5 h-auto text-xs text-tertiary border border-chip-border bg-white/5 font-light transition-colors duration-500 group-hover:text-body">
                     {tag}
                   </Chip>
                 ))}
@@ -163,7 +163,7 @@ export const ServiceCard = ({
               <Folded id={`${detailsId}-tags`} isOpen={isExpanded}>
                 <div className='flex gap-2 flex-wrap pt-2'>
                   {moreTags.map((tag) => (
-                    <Chip key={tag} className="px-2.5 py-0.5 h-auto text-xs text-[#a2a9b2] border border-[#24282c] bg-white/5 font-light transition-colors duration-500 group-hover:text-[#d0d4da]">
+                    <Chip key={tag} className="px-2.5 py-0.5 h-auto text-xs text-tertiary border border-chip-border bg-white/5 font-light transition-colors duration-500 group-hover:text-body">
                       {tag}
                     </Chip>
                   ))}
@@ -177,7 +177,7 @@ export const ServiceCard = ({
                 aria-expanded={isExpanded}
                 aria-controls={`${detailsId}-text ${detailsId}-tags`}
                 onClick={() => setIsExpanded((v) => !v)}
-                className="mt-4 py-1 inline-flex items-center gap-1.5 text-[13px] text-[#a2a9b2] hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50 rounded-sm transition-colors cursor-pointer"
+                className="mt-4 py-1 inline-flex items-center gap-1.5 text-[13px] text-tertiary hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50 rounded-sm transition-colors cursor-pointer"
               >
                 {isExpanded ? lessLabel : moreLabel}
                 <Icon

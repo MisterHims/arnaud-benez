@@ -18,11 +18,11 @@ export const Works = () => {
 
         {/* HEADER */}
         <div className="text-center mb-8">
-          <h2 className='text-[clamp(2.25rem,12vw,3.75rem)] leading-none md:text-7xl xl:text-8xl font-black text-[#ebedf0] tracking-tight mb-4'>
+          <h2 className='type-display text-heading mb-4'>
             {t('title')}
           </h2>
 
-          <p className="text-[#a2a9b2] text-2xl md:text-3xl font-bold">
+          <p className="type-heading-lg text-tertiary">
             {t('subtitle')}
           </p>
         </div>
@@ -91,7 +91,7 @@ export const Works = () => {
 
           {/* 8. BOTTOM RIGHT */}
           <WorkCard
-            className="md:rounded-br-2xl bg-[#040506]"
+            className="md:rounded-br-2xl bg-card-ground"
             title={t('allWorks.title')}
             category={t('allWorks.subtitle')}
             imageSrc="/assets/works/all-real.png"
