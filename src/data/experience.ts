@@ -26,7 +26,7 @@ export interface Experience {
 
 // Displayed sorted (ongoing first, then most recent), see sortTimeline
 export const TIMELINE_DATA = [
-  { id: 'cloudcastle', type: 'collaboration', start: '2024-09', end: 'present', company: 'CloudCastle', stack: ['Next.js', 'React', 'TypeScript', 'Product Design'] },
+  { id: 'cloudcastle', type: 'collaboration', start: '2023-07', end: 'present', company: 'Questix', stack: ['Next.js', 'React', 'TypeScript', 'Product Design'] },
   { id: 'heroui', type: 'collaboration', start: '2024-03', end: '2024-10', company: 'HeroUI', stack: ['React', 'TypeScript', 'WCAG'] },
   { id: 'contentsquare', type: 'formation', start: '2024-08', company: 'ContentSquare', stack: ['Contentsquare', 'Heatmaps', 'Session Replay', 'CRO'] },
   { id: 'majitv', type: 'collaboration', start: '2023-06', end: '2023-08', company: 'MajiTV', stack: ['Pixel Art', 'Branding'] },

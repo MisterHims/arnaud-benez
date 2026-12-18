@@ -140,8 +140,8 @@
     "items": {
       "cloudcastle": {
         "role": "Co-Founder",
-        "description": "Co-founded CloudCastle to build Questix, an AI-powered tabletop RPG campaign manager. Alpha coming soon.",
-        "highlights": ["Project management and company administration", "Product design, visual identity and app mockups", "Front-end of the web app (Next.js), down to form validation", "Smart tools to schedule sessions, prepare them and manage lore"]
+        "description": "Co-founded Questix, an AI-powered tabletop RPG campaign manager (CloudCastle, the company behind it, is being set up).",
+        "highlights": ["Project management and setting up the company", "Product design, visual identity and app mockups", "Front-end of the web app (Next.js), down to form validation", "Smart tools to schedule sessions, prepare them and manage lore"]
       },
       "heroui": {
         "role": "Front-End Contributor",
