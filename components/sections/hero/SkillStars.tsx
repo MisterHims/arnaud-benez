@@ -20,20 +20,27 @@ interface SkillStarsProps {
 const SKILLS: {
   id: string;
   label: string;
+  /** Hover color: the tool's brand color; Branding and UI Design take the
+      color of their "What I do" card (Art Direction, UI/UX Design). None:
+      the star stays as is on hover */
+  color?: string;
+  /** How strong the color shows on hover, 0 → 1 (default 1): halo, glows
+      and the branches' saturation (mixed with white) */
+  intensity?: number;
   type: 'major' | 'minor';
   top: number;
   left: number;
   appearanceDelay: number;
   target: SkillTarget;
 }[] = [
-  { id: 'branding', label: 'Branding', type: 'major', top: 20, left: 15, appearanceDelay: 0.5, target: { section: 'what-i-do' } },
-  { id: 'ui', label: 'UI Design', type: 'major', top: 30, left: 80, appearanceDelay: 1.0, target: { section: 'what-i-do' } },
-  { id: 'typescript', label: 'TypeScript', type: 'minor', top: 15, left: 60, appearanceDelay: 1.5, target: { skill: 'TypeScript' } },
-  { id: 'nextjs', label: 'Next.js', type: 'minor', top: 50, left: 10, appearanceDelay: 2.0, target: { skill: 'NextJS' } },
-  { id: 'react', label: 'React', type: 'minor', top: 60, left: 85, appearanceDelay: 2.5, target: { skill: 'React' } },
-  { id: 'tailwind', label: 'Tailwind', type: 'minor', top: 10, left: 40, appearanceDelay: 3.0, target: { skill: 'Tailwind CSS' } },
-  { id: 'figma', label: 'Figma', type: 'minor', top: 40, left: 90, appearanceDelay: 3.5, target: { skill: 'Figma' } },
-  { id: 'claudecode', label: 'Claude Code', type: 'minor', top: 62, left: 30, appearanceDelay: 4.0, target: { skill: 'Claude Code' } },
+  { id: 'branding', label: 'Branding', color: '#ec4899', intensity: 0.3, type: 'major', top: 20, left: 15, appearanceDelay: 0.5, target: { section: 'what-i-do' } },
+  { id: 'ui', label: 'UI Design', color: '#3b82f6', type: 'major', top: 30, left: 80, appearanceDelay: 1.0, target: { section: 'what-i-do' } },
+  { id: 'typescript', label: 'TypeScript', color: '#3178c6', type: 'minor', top: 15, left: 60, appearanceDelay: 1.5, target: { skill: 'TypeScript' } },
+  { id: 'nextjs', label: 'Next.js', color: '#ffffff', intensity: 0.2, type: 'minor', top: 50, left: 10, appearanceDelay: 2.0, target: { skill: 'NextJS' } },
+  { id: 'react', label: 'React', color: '#61dafb', intensity: 0.45, type: 'minor', top: 60, left: 85, appearanceDelay: 2.5, target: { skill: 'React' } },
+  { id: 'tailwind', label: 'Tailwind', color: '#38bdf8', intensity: 0.45, type: 'minor', top: 10, left: 40, appearanceDelay: 3.0, target: { skill: 'Tailwind CSS' } },
+  { id: 'figma', label: 'Figma', color: '#a259ff', intensity: 0.7, type: 'minor', top: 40, left: 90, appearanceDelay: 3.5, target: { skill: 'Figma' } },
+  { id: 'claudecode', label: 'Claude Code', color: '#d97757', intensity: 0.45, type: 'minor', top: 62, left: 30, appearanceDelay: 4.0, target: { skill: 'Claude Code' } },
 ];
 
 const LensFlareStarIcon = ({ className, style }: { className?: string, style?: CSSProperties }) => (
@@ -110,6 +117,8 @@ export const SkillStars = ({ x, y, opacity, interactive = true, onStarClick }: S
         const isMajor = skill.type === 'major';
         const { appearanceDelay } = skill;
         const isActive = activeId === skill.id;
+        const tinted = !!skill.color;
+        const intensity = skill.intensity ?? 1;
 
         return (
           <motion.div
@@ -135,7 +144,17 @@ export const SkillStars = ({ x, y, opacity, interactive = true, onStarClick }: S
               'absolute group flex flex-col items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent',
               interactive ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'
             )}
-            style={{ top: `${skill.top}%`, left: `${skill.left}%` }}
+            // --skill: the star's color on hover, focus or first tap, mixed
+            // with white below full intensity (less saturated).
+            // --skill-halo / --skill-shadow: the colored halo's opacity and
+            // the glows' color, both scaled by the intensity
+            style={{
+              top: `${skill.top}%`,
+              left: `${skill.left}%`,
+              '--skill': `color-mix(in srgb, ${skill.color} ${Math.round(100 - 73 * (1 - intensity))}%, white)`,
+              '--skill-halo': 0.45 * intensity,
+              '--skill-shadow': `color-mix(in srgb, ${skill.color} ${Math.round(100 * intensity)}%, transparent)`,
+            } as CSSProperties}
             onPointerDown={(e: PointerEvent) => setLastPointerType(e.pointerType)}
             onClick={() => activate(skill)}
             onKeyDown={(e) => onKeyDown(e, skill)}
@@ -165,9 +184,23 @@ export const SkillStars = ({ x, y, opacity, interactive = true, onStarClick }: S
                     ? "w-3 h-3 shadow-[0_0_8px_rgba(255,255,255,0.5)]"
                     : "w-4 h-4",
                   "group-hover:opacity-60 group-focus-visible:opacity-60",
-                  isActive && "opacity-60"
+                  tinted && "group-hover:bg-(--skill) group-focus-visible:bg-(--skill)",
+                  isActive && "opacity-60",
+                  isActive && tinted && "bg-(--skill)"
                 )}
               />
+
+              {/* 1b. HOVER HALO: the skill's color, outside the twinkling loop
+                  (framer sets the back glow's opacity inline, so a hover class
+                  can't raise it) */}
+              {tinted && <div
+                className={cn(
+                  "absolute rounded-full bg-(--skill) blur-md opacity-0 transition-opacity duration-500",
+                  isMajor ? "w-8 h-8" : "w-7 h-7",
+                  "group-hover:opacity-(--skill-halo) group-focus-visible:opacity-(--skill-halo)",
+                  isActive && "opacity-(--skill-halo)"
+                )}
+              />}
 
               {/* 2. SVG STAR */}
               <motion.div
@@ -192,7 +225,10 @@ export const SkillStars = ({ x, y, opacity, interactive = true, onStarClick }: S
                   className={cn(
                     "text-white transition-all duration-500 ease-out",
                     "group-hover:scale-110 group-hover:rotate-12 group-focus-visible:scale-110 group-focus-visible:rotate-12",
+                    tinted && "group-hover:text-(--skill) group-focus-visible:text-(--skill)",
+                    tinted && "group-hover:drop-shadow-[0_0_4px_var(--skill-shadow)] group-focus-visible:drop-shadow-[0_0_4px_var(--skill-shadow)]",
                     isActive && "scale-110 rotate-12",
+                    isActive && tinted && "text-(--skill) drop-shadow-[0_0_4px_var(--skill-shadow)]",
                     isMajor
                       ? "w-7 h-7 drop-shadow-[0_0_5px_rgba(255,255,255,0.6)]"
                       : "w-6 h-6 group-hover:opacity-100"
@@ -213,7 +249,10 @@ export const SkillStars = ({ x, y, opacity, interactive = true, onStarClick }: S
                   delay: shouldAnimate ? appearanceDelay + 0.8 : 0,
                 }}
                 className={cn(
-                  "absolute bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)] blur-[1px] z-20",
+                  // White-hot center, its halo takes the skill's color
+                  "absolute bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)] blur-[1px] z-20 transition-shadow duration-500",
+                  tinted && "group-hover:shadow-[0_0_12px_var(--skill-shadow)] group-focus-visible:shadow-[0_0_12px_var(--skill-shadow)]",
+                  isActive && tinted && "shadow-[0_0_12px_var(--skill-shadow)]",
                   isMajor ? "w-[5px] h-[5px]" : "w-1 h-1"
                 )}
               />
