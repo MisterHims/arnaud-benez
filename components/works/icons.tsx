@@ -13,8 +13,10 @@ const base = {
 
 /** → (links, buttons); points left for "back" */
 export const ArrowIcon = ({ size = 16, back = false }: { size?: number; back?: boolean }) => (
-  <svg {...base} width={size} height={size} style={back ? { rotate: '180deg' } : undefined}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
+  // Drawn pointing left rather than rotated: a rotation would flip the
+  // direction of the hover nudge (translateX) as well
+  <svg {...base} width={size} height={size}>
+    <path d={back ? 'M19 12H5M11 6l-6 6 6 6' : 'M5 12h14M13 6l6 6-6 6'} />
   </svg>
 );
 
