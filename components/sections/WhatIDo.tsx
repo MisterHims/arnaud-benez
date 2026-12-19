@@ -73,13 +73,15 @@ export const WhatIDo = () => {
 
       <SectionShell
         variant="contained"
-        className="grid grid-cols-1 lg:grid-cols-[minmax(0,360px)_minmax(380px,1fr)] xl:grid-cols-[minmax(0,620px)_minmax(380px,1fr)] gap-12 lg:gap-x-20 xl:gap-x-24 col-start-1 row-start-1 z-10 bg-transparent relative"
+        className="grid grid-cols-1 lg:grid-cols-[360px_minmax(380px,640px)] xl:grid-cols-[620px_minmax(380px,640px)] lg:justify-center gap-12 lg:gap-x-20 xl:gap-x-24 col-start-1 row-start-1 z-10 bg-transparent relative"
       >
         {/* md:col-span-full overrides BlockContent's default md:col-span-12,
             which added 11 hidden columns below lg (the stacked CTA got 160px). */}
         {/* Two columns from lg: the cards (two 300px max columns), then the
             text right after them, with the same gutter at every width (it used
-            to follow the 12-column grid: up to 180px of gap). Stacked below lg,
+            to follow the 12-column grid: up to 180px of gap). The text column
+            stops at its content's 640px and both are centered: on wide screens
+            the free space used to pile up on the right. Stacked below lg,
             text first. From xl, lowered so the title's cap height lines up
             with the top of the second (offset) column of cards */}
         <BlockContent isSticky className="order-1 lg:order-2 col-span-full md:col-span-full lg:col-span-1 lg:col-start-2 lg:row-start-1 max-w-[640px] xl:pt-[67px]">
