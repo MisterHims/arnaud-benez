@@ -2,7 +2,6 @@
 
 import React, { useId, useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
 import { Card, Chip } from '@heroui/react';
 import { Icon } from '@/components/ui/Icon';
 
@@ -16,7 +15,8 @@ interface ServiceCardProps extends React.HTMLAttributes<HTMLDivElement> {
   moreTags?: string[];
   moreLabel?: string;
   lessLabel?: string;
-  iconSrc?: string;
+  /** Line-art SVG at the top of the card (ServiceIllustrations) */
+  illustration?: React.ReactNode;
   color?: string;
 }
 
@@ -47,7 +47,7 @@ export const ServiceCard = ({
   moreTags = [],
   moreLabel = 'Learn more',
   lessLabel = 'Show less',
-  iconSrc,
+  illustration,
   color = "255, 255, 255",
   className,
   ...props
@@ -74,7 +74,8 @@ export const ServiceCard = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        'p-[2.25px] border-none break-inside-avoid relative flex flex-col rounded-xl overflow-hidden group max-w-full',
+        // ab-svc: hovering the whole card animates its illustration
+        'ab-svc p-[2.25px] border-none break-inside-avoid relative flex flex-col rounded-xl overflow-hidden group max-w-full',
         className
       )}
       {...props}
@@ -106,22 +107,17 @@ export const ServiceCard = ({
             former diagonal one drew a visible edge across the card) */}
         <div className="pointer-events-none absolute bottom-0 right-0 left-0 h-1/2 bg-linear-to-t from-white/4 to-transparent z-0" />
 
-        {iconSrc && (
-          <div className="relative h-[100px] w-full mb-4 overflow-hidden pointer-events-none select-none z-10">
-            {/* Fills its 100px band exactly (cropped at the bottom, where it
-                fades out anyway): no longer runs into the title on wide cards */}
-            <Image
-              src={iconSrc}
-              alt=""
-              width={318}
-              height={120}
-              // The line art was barely visible on the black card
-              className="w-full h-full object-cover object-top brightness-150 group-hover:brightness-200 transition-[filter] duration-500"
-              style={{
-                maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)'
-              }}
-            />
+        {illustration && (
+          // 100px band, 16px above the title, fading out at the bottom
+          <div
+            aria-hidden="true"
+            className="relative h-[100px] w-full mb-4 overflow-hidden pointer-events-none select-none z-10"
+            style={{
+              maskImage: 'linear-gradient(to bottom, black 55%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 55%, transparent 100%)',
+            }}
+          >
+            {illustration}
           </div>
         )}
 

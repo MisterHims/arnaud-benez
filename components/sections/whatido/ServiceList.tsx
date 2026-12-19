@@ -1,6 +1,7 @@
 'use client';
 
 import { ServiceCard } from "./ServiceCard";
+import { SERVICE_ILLUSTRATIONS } from "./ServiceIllustrations";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
@@ -11,28 +12,31 @@ const ONE_COLUMN_ORDER = ['lg:max-xl:order-1', 'lg:max-xl:order-2', 'lg:max-xl:o
 // Visuals only: titles, descriptions and tags live in messages (Services.<id>).
 // Core services first (design, code, e-commerce), then the complementary ones
 const SERVICES = [
-  { id: 'uiux', iconSrc: "/assets/cards/ui-ux-design-card-illustration.png", color: "59, 130, 246" },             // Blue
-  { id: 'frontEnd', iconSrc: "/assets/cards/frontend-card-illustration.png", color: "245, 158, 11" },             // Amber
-  { id: 'ecommerce', iconSrc: "/assets/cards/e-commerce-card-illustration.png", color: "6, 182, 212" },          // Cyan
-  { id: 'artDirection', iconSrc: "/assets/cards/art-direction-card-illustration.png", color: "236, 72, 153" },   // Pink
-  { id: 'media', iconSrc: "/assets/cards/media-creation-card-illustration.png", color: "139, 92, 246" },         // Purple
-  { id: 'projectManagement', iconSrc: "/assets/cards/project-management-card-illustration.png", color: "16, 185, 129" }, // Emerald
+  { id: 'uiux', color: "59, 130, 246" },              // Blue
+  { id: 'frontEnd', color: "245, 158, 11" },          // Amber
+  { id: 'ecommerce', color: "6, 182, 212" },          // Cyan
+  { id: 'artDirection', color: "236, 72, 153" },      // Pink
+  { id: 'media', color: "139, 92, 246" },             // Purple
+  { id: 'projectManagement', color: "16, 185, 129" }, // Emerald
 ] as const;
 
 export const ServiceList = () => {
   const t = useTranslations('Services');
-  const services = SERVICES.map(({ id, iconSrc, color }) => ({
-    id,
-    iconSrc,
-    color,
-    title: t(`${id}.title`),
-    description: t(`${id}.description`),
-    tags: t.raw(`${id}.tags`) as string[],
-    details: t(`${id}.details`),
-    moreTags: t.raw(`${id}.moreTags`) as string[],
-    moreLabel: t('more'),
-    lessLabel: t('less'),
-  }));
+  const services = SERVICES.map(({ id, color }) => {
+    const Illustration = SERVICE_ILLUSTRATIONS[id];
+    return {
+      id,
+      illustration: <Illustration />,
+      color,
+      title: t(`${id}.title`),
+      description: t(`${id}.description`),
+      tags: t.raw(`${id}.tags`) as string[],
+      details: t(`${id}.details`),
+      moreTags: t.raw(`${id}.moreTags`) as string[],
+      moreLabel: t('more'),
+      lessLabel: t('less'),
+    };
+  });
 
   // Staggered columns, filled alternately so the reading order zigzags
   // through the list: 1 2 / 3 4 / 5 6

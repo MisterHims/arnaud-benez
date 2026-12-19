@@ -1,0 +1,46 @@
+/* ================================================
+   SERVICE CARD ILLUSTRATIONS: hover animation
+   (Claude Design mockup "Ce que je fais")
+   The card carries .ab-svc: hovering anywhere on it moves its .ab-ill-*
+   parts, which all go back in place when the pointer leaves. Each part turns
+   or grows around its own center (fill-box). Nothing moves with reduced motion.
+   ================================================ */
+
+.ab-svc [class^="ab-ill-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ab-svc .ab-ill-spin,
+.ab-svc .ab-ill-move,
+.ab-svc .ab-ill-lift,
+.ab-svc .ab-ill-pulse,
+.ab-svc .ab-ill-wave {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Front-End gear, Art Direction star: a quarter turn */
+.ab-svc:hover .ab-ill-spin { transform: rotate(90deg); }
+
+/* Project management: the highlighted card slides toward the next column */
+.ab-svc:hover .ab-ill-move { transform: translate(6px, -4px); }
+
+/* UI/UX: the cursor glides to the button, which then fills as if clicked */
+.ab-svc .ab-ill-click { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ab-svc:hover .ab-ill-click { transform: translate(48px, -24px); }
+.ab-svc .ab-ill-hl { transition: fill-opacity 0.3s ease; }
+.ab-svc:hover .ab-ill-hl { fill-opacity: 0.3; transition-delay: 0.55s; }
+
+/* E-commerce: the bag lifts */
+.ab-svc:hover .ab-ill-lift { transform: translateY(-5px); }
+
+/* Media: the play button grows, the audio bars stretch */
+.ab-svc:hover .ab-ill-pulse { transform: scale(1.08); }
+.ab-svc:hover .ab-ill-wave { transform: scaleY(1.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-svc [class^="ab-ill-"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
