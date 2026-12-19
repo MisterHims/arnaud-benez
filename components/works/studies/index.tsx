@@ -10,6 +10,9 @@ import { QuestixStudy } from './QuestixStudy';
 import { delaveineEn } from '@/src/content/works/delaveine/en';
 import { delaveineFr } from '@/src/content/works/delaveine/fr';
 import { DelaveineStudy } from './DelaveineStudy';
+import { herouiEn } from '@/src/content/works/heroui/en';
+import { herouiFr } from '@/src/content/works/heroui/fr';
+import { HerouiStudy } from './HerouiStudy';
 
 interface StudyEntry {
   meta: (locale: Locale) => { title: string; description: string; image: string; back: string };
@@ -38,5 +41,12 @@ export const STUDIES: Partial<Record<CaseStudySlug, StudyEntry>> = {
       return { ...c.meta, back: c.back };
     },
     render: (locale) => <DelaveineStudy c={locale === 'en' ? delaveineEn : delaveineFr} />,
+  },
+  heroui: {
+    meta: (locale) => {
+      const c = locale === 'en' ? herouiEn : herouiFr;
+      return { ...c.meta, back: c.back };
+    },
+    render: (locale) => <HerouiStudy c={locale === 'en' ? herouiEn : herouiFr} />,
   },
 };

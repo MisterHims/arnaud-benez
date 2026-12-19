@@ -54,14 +54,14 @@ export interface RoleDetail {
 
 /** Facts column beside the hero visual: role (with details), period, team, tools */
 export const StudyFacts = ({ role, details, items, toolsLabel, tools }: {
-  role: { label: string; value: string };
+  role?: { label: string; value: string };
   details?: RoleDetail[];
   items: { label: string; value: string }[];
   toolsLabel: string;
   tools: string[];
 }) => (
   <div className="flex flex-col gap-5">
-    <div className="flex flex-col gap-1 pt-4 border-t border-divider">
+    {role && <div className="flex flex-col gap-1 pt-4 border-t border-divider">
       <span className="text-[11px] uppercase tracking-[0.12em] font-medium text-gray-400">{role.label}</span>
       <span className="text-[15px] leading-normal text-white">{role.value}</span>
       {details && details.length > 0 && (
@@ -73,7 +73,7 @@ export const StudyFacts = ({ role, details, items, toolsLabel, tools }: {
           ))}
         </span>
       )}
-    </div>
+    </div>}
     {items.map((item) => (
       <div key={item.label} className="flex flex-col gap-1 pt-4 border-t border-divider">
         <span className="text-[11px] uppercase tracking-[0.12em] font-medium text-gray-400">{item.label}</span>
