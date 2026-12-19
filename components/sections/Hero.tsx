@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 
 import { IdentityBlock } from './hero/IdentityBlock';
 import { StarryBackground } from './hero/StarryBackground';
-import { SkillStars, type SkillTarget } from './hero/SkillStars';
+import { SkillStars, forgetSkillStarsHint, type SkillTarget } from './hero/SkillStars';
 import { IntroText } from './hero/IntroText';
 import { ScrollIndicator } from './hero/ScrollIndicator';
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch';
@@ -235,6 +235,7 @@ export const Hero = ({ startLanded = false }: HeroProps) => {
     if (reloaded) {
       // From the top: the browser would restore the scroll mid-journey
       rememberLanding(false);
+      forgetSkillStarsHint();
       window.scrollTo(0, 0);
       return;
     }
