@@ -2,6 +2,8 @@
 // Language-independent data only: roles, descriptions and highlights live in
 // messages/{fr,en}.json under Experience.items.<id>
 
+import type { ComponentProps } from 'react';
+import type { Link } from '@/i18n/navigation';
 
 export type ExperienceType = 'job' | 'collaboration' | 'formation';
 
@@ -22,6 +24,14 @@ export interface Experience {
    * the main ongoing positions
    */
   sortAs?: string;
+  /**
+   * Link to the matching case study, shown under the stack; its label is
+   * Experience.items.<id>.caseStudy. A route of the site (localized by Link),
+   * set only once that page exists (no dead link). Waiting for their page:
+   * leclerc (Voyages E.Leclerc study), cloudcastle (Questix), heroui,
+   * majitv, freelance (all works, at "Client par client")
+   */
+  caseStudy?: { href: ComponentProps<typeof Link>['href'] };
 }
 
 // Displayed sorted (ongoing first, then most recent), see sortTimeline

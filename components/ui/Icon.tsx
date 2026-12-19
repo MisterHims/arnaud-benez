@@ -16,6 +16,7 @@ import {
 import {
   ArrowDown01Icon,
   ArrowLeft01Icon,
+  ArrowRight02Icon as ArrowRight02StrokeIcon,
   ArrowUp01Icon,
   BubbleChatIcon,
   Cancel01Icon,
@@ -51,6 +52,8 @@ const ICONS = {
   ChevronUp: ArrowUp01Icon,
   ChevronDown: ArrowDown01Icon,
   ChevronLeft: ArrowLeft01Icon,
+  // Text links ("See the case study →"): a line arrow, stroke 1.5
+  ArrowRightLine: ArrowRight02StrokeIcon,
   Resume: FileDownloadIcon,
   ContactCard: IdCardIcon,
   Chat: BubbleChatIcon,

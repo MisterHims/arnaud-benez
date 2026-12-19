@@ -140,11 +140,13 @@
     "items": {
       "cloudcastle": {
         "role": "Co-fondateur",
+        "caseStudy": "Voir l’étude Questix",
         "description": "Co-fondation de Questix, un gestionnaire de campagnes de jeu de rôle assisté par IA (société CloudCastle en cours de création).",
         "highlights": ["Gestion de projet et création de la société", "Product design, identité visuelle et maquettes de l’application", "Front-end de l’application web (Next.js), jusqu’à la validation des formulaires", "Outils intelligents pour organiser les parties, les préparer et gérer le lore"]
       },
       "heroui": {
         "role": "Contributeur front-end",
+        "caseStudy": "Voir l’étude de cas",
         "description": "Mission bénévole pour HeroUI, une bibliothèque de composants inspirée de Material Design : accessibilité et design minimaliste.",
         "highlights": ["Portabilité des composants entre frameworks", "Débogage de comportements d’interface complexes", "Mise en conformité de l’accessibilité avec les normes européennes"]
       },
@@ -154,6 +156,7 @@
       },
       "majitv": {
         "role": "Designer d’identité visuelle",
+        "caseStudy": "Voir l’étude de cas",
         "description": "Création d’une identité visuelle sur mesure en pixel art et accompagnement en branding et mise en page pour soutenir le lancement et la croissance d’une nouvelle chaîne Twitch."
       },
       "googleAnalytics": {
@@ -166,11 +169,13 @@
       },
       "leclerc": {
         "role": "UI/UX Designer & directeur artistique",
+        "caseStudy": "Voir les études de cas",
         "description": "Au sein du service e-commerce de Voyages E.Leclerc, passé de 6 à 11 personnes : design UI/UX, direction artistique, et management d’un graphiste puis d’un développeur full-stack.",
         "highlights": ["Refonte du site : pages, ligne graphique et design system", "Modernisation de l’identité de marque, avec l’agence Havas", "Optimisation des parcours : Contentsquare, A/B tests Kameleoon, SEO", "Kits emailing pour le trafic web, création d’images et de vidéos", "Pendant le Covid, renfort pour E.Leclerc : Drive et prospectus"]
       },
       "freelance": {
         "role": "UI/UX Designer & Développeur",
+        "caseStudy": "Voir les réalisations",
         "description": "Services digitaux sur mesure pour des clients variés, au contact direct de chacun pour cerner sa vision et ses besoins.",
         "highlights": ["Retouche photo e-commerce pour La Plateforme du Bâtiment", "Campagnes emailing pour DogFidelity", "Sites web pour des photographes professionnels", "Identité de marque pour l’association Vocajob"]
       },

@@ -140,11 +140,13 @@
     "items": {
       "cloudcastle": {
         "role": "Co-Founder",
+        "caseStudy": "See the Questix case study",
         "description": "Co-founded Questix, an AI-powered tabletop RPG campaign manager (CloudCastle, the company behind it, is being set up).",
         "highlights": ["Project management and setting up the company", "Product design, visual identity and app mockups", "Front-end of the web app (Next.js), down to form validation", "Smart tools to schedule sessions, prepare them and manage lore"]
       },
       "heroui": {
         "role": "Front-End Contributor",
+        "caseStudy": "See the case study",
         "description": "Volunteer work for HeroUI, a component library inspired by Material Design: accessibility and minimalist design.",
         "highlights": ["Cross-framework portability of the components", "Debugging complex UI behaviors", "Aligning accessibility with EU compliance standards"]
       },
@@ -154,6 +156,7 @@
       },
       "majitv": {
         "role": "Visual Identity Designer",
+        "caseStudy": "See the case study",
         "description": "Designed a custom pixel-art visual identity and provided branding and layout guidance to support the launch and growth of a new Twitch channel."
       },
       "googleAnalytics": {
@@ -166,11 +169,13 @@
       },
       "leclerc": {
         "role": "UI/UX Designer & Art Director",
+        "caseStudy": "See the case studies",
         "description": "In the e-commerce department of Voyages E.Leclerc, grown from 6 to 11 people: UI/UX design, art direction, and managing a graphic designer, then a full-stack developer.",
         "highlights": ["Website redesign: pages, visual style and design system", "Brand identity refresh, with the Havas agency", "User flow optimization: Contentsquare, Kameleoon A/B tests, SEO", "Email kits for web traffic, image and video creation", "During Covid, extra support for E.Leclerc: Drive and flyers"]
       },
       "freelance": {
         "role": "UI/UX Designer & Developer",
+        "caseStudy": "See the work",
         "description": "Tailored digital services for a wide range of clients, working directly with each to capture their vision and needs.",
         "highlights": ["E-commerce photo retouching for La Plateforme du Bâtiment", "Email campaigns for DogFidelity", "Websites for professional photographers", "Brand identity for the non-profit Vocajob"]
       },

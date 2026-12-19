@@ -2,7 +2,8 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { Icon, IconName } from "@/components/ui/Icon";
-import type { ExperienceId, ExperienceType } from '@/src/data/experience';
+import { ArrowLink } from "@/components/ui/ArrowLink";
+import type { Experience, ExperienceId, ExperienceType } from '@/src/data/experience';
 import { cn } from "@/lib/utils";
 
 interface ExperienceItemProps {
@@ -12,6 +13,7 @@ interface ExperienceItemProps {
   end?: string;    // "YYYY-MM" | "present"
   company: string;
   stack?: readonly string[];
+  caseStudy?: Experience['caseStudy'];
   /** Lighter rendering (trainings in the "All" view): tighter spacing */
   compact?: boolean;
   /** Show the type in the label: only in the "All" view (a filtered list
@@ -32,7 +34,7 @@ const ICON_ALIGNMENT: Record<ExperienceType, string> = {
   collaboration: 'translate-y-[0.5px]',
 };
 
-export const ExperienceItem = ({ id, type, start, end, company, stack = [], compact = false, showType = true}: ExperienceItemProps) => {
+export const ExperienceItem = ({ id, type, start, end, company, stack = [], caseStudy, compact = false, showType = true}: ExperienceItemProps) => {
   const t = useTranslations('Experience');
   const format = useFormatter();
 
@@ -139,6 +141,14 @@ export const ExperienceItem = ({ id, type, start, end, company, stack = [], comp
               ))}
             </ul>
           </div>
+        )}
+
+        {/* CASE STUDY: under the stack, 20px above (mt-4 + the column
+            gap), left-aligned (self-start: only as wide as its text) */}
+        {caseStudy && (
+          <ArrowLink href={caseStudy.href} className="mt-4 self-start">
+            {t(`items.${id}.caseStudy` as never)}
+          </ArrowLink>
         )}
       </div>
     </div>
