@@ -253,3 +253,55 @@ export const AlsoList = ({ label, items }: { label: string; items: string[] }) =
     <span className="flex flex-wrap gap-1.5">{items.map((item) => <ToolTag key={item}>{item}</ToolTag>)}</span>
   </div>
 );
+
+/** Numbered cards on a soft gradient (early steps, working method) */
+export const NumberedCards = ({ items, columns = 3, className }: { items: { title: string; text: string }[]; columns?: 3 | 5; className?: string }) => (
+  <div className={cn('grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4', columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-5', className)}>
+    {items.map((item, i) => (
+      <div key={item.title} className={cn('ab-card flex flex-col gap-2.5 rounded-[14px] bg-linear-135 from-[#101215] to-card-ground shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]', columns === 3 ? 'p-6' : 'p-[22px]')}>
+        <span className="text-xs tracking-[0.12em] text-gray-400">{String(i + 1).padStart(2, '0')}</span>
+        <span className={cn('font-bold text-heading', columns === 3 ? 'text-lg' : 'text-[17px]')}>{item.title}</span>
+        <p className={cn('leading-[1.65] font-light text-soft', columns === 3 ? 'text-[15px]' : 'text-sm')}>{item.text}</p>
+      </div>
+    ))}
+  </div>
+);
+
+/** List with em dashes ("How it works", "My part") */
+export const DashList = ({ items, tone = 'body', size = 'md', className }: { items: string[]; tone?: 'body' | 'soft'; size?: 'sm' | 'md'; className?: string }) => (
+  <ul className={cn('flex flex-col gap-2', className)}>
+    {items.map((item) => (
+      <li key={item} className={cn('flex gap-2.5 leading-[1.55] font-light', size === 'sm' ? 'text-sm' : 'text-[15px]', tone === 'body' ? 'text-body' : 'text-soft')}>
+        <span aria-hidden="true" className="text-gray-500">—</span>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Title + text points on a divided grid (no number) */
+export const PointGrid = ({ items, className }: { items: { title: string; text: string }[]; className?: string }) => (
+  <div className={cn('grid grid-cols-1 md:grid-cols-3 gap-x-10', className)}>
+    {items.map((item) => (
+      <div key={item.title} className="flex flex-col gap-1.5 py-5 border-t border-divider">
+        <span className="text-base font-bold text-heading">{item.title}</span>
+        <p className="text-sm leading-[1.65] font-light text-soft">{item.text}</p>
+      </div>
+    ))}
+  </div>
+);
+
+/** Rows of a label (and a note) with its tags (the team's tools) */
+export const TagRows = ({ rows }: { rows: { label: string; note?: string; items: string[] }[] }) => (
+  <div>
+    {rows.map((row) => (
+      <div key={row.label} className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 md:gap-4 items-start py-3 border-t border-divider">
+        <span className="flex flex-col gap-0.5 pt-[3px]">
+          <span className="text-sm font-medium text-gray-300">{row.label}</span>
+          {row.note && <span className="text-xs text-gray-500">{row.note}</span>}
+        </span>
+        <span className="flex flex-wrap gap-1.5">{row.items.map((item) => <ToolTag key={item}>{item}</ToolTag>)}</span>
+      </div>
+    ))}
+  </div>
+);

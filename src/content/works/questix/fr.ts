@@ -1,0 +1,277 @@
+// Questix case study, French (texts of the Claude Design mockup, short version)
+
+const img = (name: string) => `/assets/works/questix/${name}`;
+
+export const questixFr = {
+  meta: {
+    title: 'Questix : concevoir et coder un produit de A à Z',
+    description: 'Questix aide les maîtres du jeu et leurs joueurs à mener leurs campagnes de jeu de rôle : produit, design et front-end, du cadrage aux écrans livrés.',
+    image: '/assets/works/questix-app.jpg',
+  },
+  back: 'Toutes les réalisations',
+  kicker: { label: 'Étude de cas', tag: 'Questix - Produit SaaS' },
+  title: 'Concevoir et coder un produit de A à Z',
+  lead: 'Questix aide les maîtres du jeu et leurs joueurs à mener leurs campagnes de jeu de rôle. Avec mon associé, on l’a imaginé, cadré et construit à deux. Je porte le produit, le design et le front-end ; il porte le back-end et l’infrastructure.',
+  summary: [
+    { label: 'En bref', text: 'Une plateforme de jeu de rôle conçue et construite à deux, en parallèle de nos emplois.' },
+    { label: 'Le défi', text: 'Rendre lisibles des systèmes complexes : qui voit quoi, la planification des parties, une IA facultative.' },
+    { label: 'Ce que ça montre', text: 'Du cadrage produit aux écrans livrés : maquettes interactives, design system relié au code, front-end.' },
+  ],
+  facts: {
+    role: { label: 'Rôle', value: 'Co-fondateur - responsable produit, design et front-end' },
+    details: [
+      { title: 'Produit', text: 'vision, priorisation, specs, feuille de route' },
+      { title: 'Design', text: 'UX/UI, maquettes, design system' },
+      { title: 'Front-end', text: 'développement de toute l’interface' },
+    ],
+    items: [
+      { label: 'Période', value: 'Depuis 2023, en parallèle d’un emploi' },
+      { label: 'Équipe', value: 'Moi : produit, design et front-end - Mon associé : back-end, infrastructure, CI' },
+    ],
+    toolsLabel: 'Outils',
+    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS v4', 'TanStack Query', 'shadcn/ui', 'Figma', 'Claude Design', 'Linear'],
+  },
+  hero: [
+    { src: '/assets/works/questix-app.jpg', label: 'Fiche de personnage', pos: '30% top' },
+    { src: img('reglages-campagne.jpg'), label: 'Réglages de campagne', pos: 'right top' },
+    { src: img('maquette-pages.jpg'), label: 'Maquette Pages', pos: 'left top' },
+    { src: img('maquette-loot.jpg'), label: 'Maquette Loot', pos: '30% top' },
+    { src: img('maquette-assets.jpg'), label: 'Maquette Assets', pos: 'left top' },
+    { src: img('liste-pnj.jpg'), label: 'Liste des PNJ', pos: 'left top' },
+  ],
+  context: {
+    eyebrow: '01 - Contexte',
+    title: 'Né de la préparation des parties',
+    paragraphs: [
+      'Questix est né après des sessions de jeu chaotiques : des notes perdues, des fiches éparpillées, et une prochaine partie difficile à caler. On voulait un compagnon qui porte la logistique pour laisser plus de place au récit.',
+      'Le produit réunit personnages, lieux, quêtes, cartes, musique et notes dans un même espace partagé, en contrôlant ce que chaque joueur a le droit de voir.',
+    ],
+    facts: [
+      { label: 'Pour qui', value: 'Maîtres du jeu et joueurs, D&D 5e et une dizaine d’autres systèmes' },
+      { label: 'Équipe', value: 'Deux personnes : produit, design et front-end ; back-end et infrastructure' },
+      { label: 'Intégrations', value: 'Foundry VTT, Discord, Claude et ChatGPT, application de bureau' },
+    ],
+  },
+  beginnings: {
+    eyebrow: '02 - Les débuts',
+    title: 'Avant le premier écran',
+    lead: 'Au départ, pas de thème ni de composant : des discussions, des comparaisons et beaucoup d’organisation, pour deux personnes qui travaillent déjà à plein temps.',
+    steps: [
+      { title: 'Brainstormer à deux', text: 'Des soirées à confronter nos frustrations de MJ et de joueurs, puis à trier : ce qui fait gagner du temps à la table, ce qui peut attendre.' },
+      // "[Outils étudiés et enseignements à préciser.]" left out until specified
+      { title: 'Étudier la concurrence', text: 'Un benchmark des outils de campagne existants : ce qu’ils font bien, où ils perdent les joueurs.' },
+      { title: 'Écrire nos besoins', text: 'Transformer les idées en besoins concrets : qui prépare, qui consulte, ce que le joueur a le droit de voir. Le partage contrôlé est né là.' },
+      { title: 'Choisir et apprendre', text: 'Next.js, React, TypeScript et Tailwind côté front, que j’ai appris en construisant. PostgreSQL et Prisma côté back, pour mon associé.' },
+      { title: 'S’organiser', text: 'Notion pour les idées et la documentation, Linear pour les tickets et les cycles, GitHub pour le code et les revues.' },
+      { title: 'Piloter à deux', text: 'Prioriser à deux, en parallèle de nos emplois, avec une feuille de route commune pour décider de la suite.' },
+    ],
+    toolsLabel: 'Les outils de l’équipe',
+    tools: [
+      { label: 'Organisation', items: ['Notion', 'Obsidian', 'Linear', 'GitHub'] },
+      { label: 'Design', items: ['Figma', 'Claude Design', 'shadcn/ui + Radix', 'Hugeicons Pro'] },
+      { label: 'Front-end', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'TanStack Query', 'Zod'] },
+      { label: 'Qualité', items: ['Playwright', 'Vitest'] },
+      { label: 'Données et infra', note: 'surtout mon associé', items: ['PostgreSQL', 'Prisma', 'Docker', 'Cloudflare Workers'] },
+      { label: 'IA dans le produit', note: 'surtout mon associé', items: ['Vercel AI SDK'] },
+    ],
+    timelineLabel: 'Trois ans, étape par étape',
+    timeline: [
+      { period: '01 - 2023', title: 'Cadrer le projet', text: 'Définir le projet à deux : besoins, contraintes, organisation, benchmarks et étude de marché.', tags: ['Vision', 'Benchmark'] },
+      { period: '02 - 2023', title: 'Poser les fondations', text: 'Monorepo, choix des outils, comptes et adresses e-mail de CloudCastle et Questix.', tags: ['Monorepo', 'Outillage'] },
+      { period: '03 - 2023', title: 'Bâtir le socle technique', text: 'Pipelines, sécurité, base de données et hiérarchie des données.', tags: ['CI/CD', 'Sécurité', 'Données'] },
+      { period: '04 - 2023 – 2024', title: 'Maquetter et prototyper', text: 'Premières maquettes dans Figma, premières stories des composants.', tags: ['Figma', 'Storybook'] },
+      { period: '05 - 2024 – 2025', title: 'Expérimenter', text: 'Tester des outils, garder ce qui marche, monter en compétences écran après écran.', tags: ['Bac à sable', 'Apprentissage'] },
+      { period: '06 - 2025 – 2026', title: 'Relier l’écosystème', text: 'Module Foundry VTT, bot Discord et application de bureau, là où les joueurs jouent déjà.', tags: ['Intégrations', 'Bureau'] },
+      { period: '07 - 2026', title: 'Structurer le design', text: 'Audit typographique, Hugeicons Pro et couleurs générées depuis Figma.', tags: ['Design system', 'Tokens'], anchor: 'design-system' },
+      // The mockup linked to #refonte-v2, a section of the long version only: no link
+      { period: '08 - Sept. – nov. 2026', title: 'Tout reprendre de A à Z', text: 'La refonte V2 : repartir sur une base solide, puis y poser la nouvelle interface.', tags: ['Refactor', 'Qualité'], current: true },
+    ],
+  },
+  stories: {
+    eyebrow: '03 - Trois problèmes de fond',
+    title: 'Rendre lisibles des systèmes complexes',
+    text: 'Après une longue phase d’expérimentation, nous avons tout repris de A à Z pour repartir sur une base solide. Trois systèmes traversent tout le produit : nous les avons pensés à deux, mon associé en a codé le cœur, et mon rôle a été de les rendre compréhensibles à l’écran.',
+    labels: { problem: 'Le problème', how: 'Comment ça marche', together: 'À deux', mine: 'Ma part', notYet: 'Pas encore là' },
+    items: [
+      {
+        number: 'HISTOIRE 01',
+        title: 'Qui voit quoi',
+        problem: 'Un MJ prépare des secrets ; ses joueurs ne doivent découvrir que ce qu’il leur révèle, et un co-MJ doit presque tout voir. Une erreur, et c’est la surprise de la campagne qui tombe.',
+        how: [
+          'Trois rôles : MJ, co-MJ et joueur.',
+          'Chaque fiche a une visibilité : Private, Draft, Revealed ou Archived.',
+          'Le serveur filtre : un joueur ne reçoit jamais ce qu’il ne doit pas voir.',
+          'Le MJ peut prévisualiser sa campagne « en tant que joueur ».',
+        ],
+        together: ['Le modèle de rôles et de visibilités, pensé ensemble.', 'Le filtrage côté serveur, codé par mon associé.'],
+        mine: [
+          'Le vocabulaire : « Published » devient « Revealed », un mot de table, dans un ordre du plus restreint au plus large.',
+          'Les menus, badges et couleurs de visibilité.',
+          'Les maquettes Pages, Assets et Loot, qui étendent le modèle : audience héritée du dossier, vue joueur.',
+        ],
+        slides: [
+          { src: img('visibilite-vue-mj.jpg'), label: 'Vue MJ', pos: 'left top' },
+          { src: img('visibilite-vue-joueur.jpg'), label: 'Vue joueur', pos: 'center top' },
+          { src: img('visibilite-menu.jpg'), label: 'Le menu de visibilité', fit: 'contain' as const, bg: '#0b1020' },
+        ],
+        caption: 'Même campagne : 94 PNJ et 35 quêtes côté MJ, 1 PNJ et aucune quête côté joueur.',
+        notYet: 'rôles personnalisés - révéler les secrets de faction aux joueurs',
+      },
+      {
+        number: 'HISTOIRE 02',
+        title: 'Planifier la prochaine session',
+        problem: 'C’est la raison d’être de Questix : trouver un soir où toute la table est libre tient souvent du casse-tête, sur des fils de discussion interminables.',
+        how: [
+          'N’importe qui lance un « appel à jouer » : période, durée, date de clôture, invités.',
+          'Chacun indique ses disponibilités ; un MJ confirme le créneau avant la clôture, sinon l’appel expire et libère tout.',
+          'Le bot Discord annonce l’appel, relance, puis confirme la partie.',
+          'Chaque session a sa page : briefing, logistique, quêtes et joueurs.',
+        ],
+        together: ['Le parcours, pensé ensemble depuis la V1 et affiné par itérations.', 'Le calendrier des disponibilités, le calcul du créneau et le bot, codés par mon associé.'],
+        mine: ['La mise en page des sessions et du planning.', 'L’accès « Schedule » dans la navigation.', 'Le hub des intégrations, dont Discord.'],
+        slides: [
+          { src: img('planning-appel-a-jouer.jpg'), label: 'L’appel à jouer', fit: 'contain' as const, bg: '#0b1020' },
+          { src: img('planning.jpg'), label: 'Le planning', pos: 'left top' },
+          { src: img('planning-session.jpg'), label: 'La page de session', pos: 'left top' },
+        ],
+        caption: '',
+        notYet: 'sessions récurrentes - répondre aux disponibilités directement dans Discord',
+      },
+      {
+        number: 'HISTOIRE 03',
+        title: 'Une IA qui peut disparaître',
+        problem: 'Dans le jeu de rôle, l’IA divise : certains l’adoptent, d’autres refusent toute image générée. Questix devait servir les deux, sans faire de l’un un utilisateur de seconde zone.',
+        how: [
+          'Le choix se fait à l’inscription et se change à tout moment, sans rien perdre.',
+          'Sans IA, chaque bouton de génération disparaît.',
+          'Dans les campagnes des autres, on peut masquer les médias générés, remplacés par un emplacement neutre.',
+          'Avec l’IA : toute une panoplie de modèles (image, vidéo, musique, voix, texte), branchés seulement quand on en a besoin pour maîtriser les coûts, et payés en crédits.',
+        ],
+        together: ['Le principe d’une IA facultative, décidé ensemble.', 'Le choix à l’inscription, la coupure et le marquage des médias IA, codés par mon associé.'],
+        mine: ['La refonte de la page « AI & Media » : le choix en deux cartes et l’aperçu de l’emplacement neutre.', 'La refonte des réglages de campagne.'],
+        slides: [
+          { src: img('ia-choix.jpg'), label: 'Le choix', pos: 'center top', fit: 'contain' as const, bg: '#0b1020' },
+          { src: img('ia-studio.jpg'), label: 'Le studio de génération', pos: 'left top' },
+          { src: img('ia-modeles.jpg'), label: 'Les modèles d’image', fit: 'contain' as const, bg: '#0b1020' },
+        ],
+        caption: '',
+        notYet: 'choisir une voix - masquer le compteur de crédits quand l’IA est coupée - exceptions par campagne',
+      },
+    ],
+  },
+  mockups: {
+    eyebrow: '04 - Les prochaines fonctionnalités',
+    title: 'Des maquettes qui se pilotent',
+    lead: 'Pour Pages, Assets et Loot, je construis dans Claude Design des maquettes interactives avec une synthèse : avant/après, décisions à prendre avec ma recommandation, besoins back-end. Une fois tranché, le design est fixé dans Figma, qui reste la source de vérité.',
+    bar: { src: img('barre-pilotage.jpg'), label: 'La barre de pilotage d’une maquette', caption: 'La barre de pilotage d’une maquette : vue MJ ou joueur, états de la page, édition, filtres.' },
+    labels: { status: 'Maquette en validation', today: 'Aujourd’hui', proposal: 'La proposition', decisions: 'Décisions proposées' },
+    items: [
+      {
+        number: 'MAQUETTE 01',
+        title: 'Pages : des notes rangées, et qui lit quoi',
+        today: 'Une liste à plat où se mêlent récaps et notes : pas de dossiers, et rien n’indique qui peut lire une page.',
+        proposal: 'Des dossiers de campagne, une boîte « À trier » pour les récaps et captures Discord, un espace privé par personne, et l’audience affichée en haut de chaque page.',
+        decisions: [
+          'Une page hérite de l’audience de son dossier : elle peut être plus restreinte, jamais plus large.',
+          'Le texte réservé au MJ et les secrets des fiches mentionnées restent masqués aux joueurs.',
+          'Deux MJ sur la même page : édition en direct recommandée, détection de conflit au minimum.',
+        ],
+        slides: [
+          { src: img('pages-avant-apres.jpg'), label: 'Avant / après', pos: 'center top', fit: 'contain' as const, bg: '#0d1220' },
+          { src: img('maquette-pages.jpg'), label: 'Dossiers et page', pos: 'left top' },
+          { src: img('pages-qui-peut-lire.jpg'), label: 'Qui peut lire', pos: 'right top' },
+        ],
+        height: 460,
+        caption: '',
+      },
+      {
+        number: 'MAQUETTE 02',
+        title: 'Assets : un écran, trois regards',
+        today: 'Images, sons, vidéos et documents étaient dispersés, sans dire qui les voit ni où ils servent.',
+        proposal: 'Une bibliothèque unique avec un inspecteur qui montre où chaque fichier est utilisé. La même maquette se prévisualise en MJ, co-MJ ou joueur, et en état vide, normal ou plein.',
+        decisions: [],
+        slides: [
+          { src: img('maquette-assets.jpg'), label: 'Vue MJ', pos: 'left top' },
+          { src: img('assets-vue-joueur.jpg'), label: 'Vue joueur', pos: 'left top' },
+          { src: img('assets-campagne-vide.jpg'), label: 'Campagne vide', pos: 'left top' },
+        ],
+        height: 490,
+        caption: 'Le MJ voit 19 fichiers, les filtres de visibilité et un inspecteur modifiable ; le joueur n’en voit que 14, en lecture seule ; l’état vide propose d’importer ou de générer.',
+      },
+      {
+        number: 'MAQUETTE 03',
+        title: 'Loot : partager le butin sans négocier à voix haute',
+        today: 'Le MJ attribue chaque objet à un personnage sans savoir ce que veulent les joueurs, et la discussion se fait à côté, sur Discord.',
+        proposal: 'Chaque joueur dit en privé ce qu’il veut (besoin, envie, peut-être, je passe). Le MJ voit les demandes d’un coup d’œil, attribue objet par objet ou accepte une répartition proposée, et les pièces se partagent seules.',
+        decisions: [],
+        slides: [
+          { src: img('maquette-loot.jpg'), label: 'Vue MJ', pos: 'left top' },
+          { src: img('loot-vue-joueur.jpg'), label: 'Vue joueur', pos: 'left top' },
+        ],
+        height: 490,
+        caption: 'Le MJ suit qui a fait ses choix et la part de chacun ; le joueur note chaque objet en privé.',
+      },
+    ],
+  },
+  visual: {
+    eyebrow: '05 - Direction visuelle',
+    title: 'Une ambiance et un outil de travail',
+    lead: 'Questix doit plonger dans l’univers sans jamais gêner le travail.',
+    palette: {
+      nightLabel: 'La nuit, pour le cadre',
+      night: ['Fond', 'Surface', 'Relief', 'Bordure', 'Texte secondaire', 'Texte'],
+      colorLabel: 'La couleur, pour le sens',
+      states: ['Alive', 'Dead', 'Revealed', 'Draft'],
+      buttons: ['+ New NPC', '✦ Generate with AI'],
+      note: 'Teintes indicatives, reconstituées d’après l’interface.',
+    },
+    principles: [
+      { title: 'Une nuit de jeu', text: 'Des bleus nuit plutôt qu’un noir neutre : l’ambiance d’une table éclairée à la bougie, où les illustrations des campagnes prennent toute leur place.' },
+      { title: 'La couleur porte un sens', text: 'Les tons vifs sont réservés à ce qui doit attirer l’œil : une action, un état. Alive ou Dead, Revealed ou Draft : on le repère avant de lire le mot.' },
+      { title: 'Dompter la densité', text: 'Une campagne, c’est vite 94 PNJ et 98 objets. Grilles ou tableaux, filtres et fiches repliables : on ne montre que ce qui sert maintenant.' },
+    ],
+  },
+  designSystem: {
+    eyebrow: '06 - Design system',
+    title: 'Des maquettes au code, sans recopier une valeur',
+    lead: 'Les couleurs sont définies dans Figma puis générées en CSS ; le code n’utilise que des noms sémantiques.',
+    pipeline: [
+      { title: 'Figma', text: 'Variables et modes' },
+      { title: 'JSON', text: '4 exports' },
+      { title: 'pnpm ds:tokens', text: 'Générateur' },
+      { title: 'CSS OKLCH', text: 'Thèmes sombre et clair' },
+      { title: 'Composants', text: 'Utilitaires sémantiques' },
+    ],
+    campaignColor: {
+      title: 'Couleur de campagne',
+      selected: 'Rouge profond',
+      names: ['Rouge', 'Orange', 'Jaune', 'Vert', 'Cyan', 'Bleu', 'Violet', 'Rose', 'Rouge profond', 'Orange profond', 'Jaune profond', 'Vert profond', 'Cyan profond', 'Bleu profond', 'Violet profond', 'Rose profond'],
+      note: 'Aide à distinguer les campagnes entre elles.',
+      text: '16 couleurs de campagne, en deux tons par famille, avec un contraste d’au moins 3:1 dans les deux thèmes.',
+    },
+    themes: [
+      { src: img('theme-sombre.jpg'), label: 'Thème sombre', pos: 'left top' },
+      { src: img('theme-clair.jpg'), label: 'Thème clair', pos: 'left top', bg: '#ffffff' },
+    ],
+  },
+  method: {
+    eyebrow: '07 - Comment je travaille',
+    title: 'De l’idée à l’écran livré',
+    steps: [
+      { title: 'Relever', text: 'Chaque bug ou amélioration repéré reçoit un numéro qu’il garde, puis rejoint un lot de corrections.' },
+      { title: 'Explorer, puis fixer', text: 'Claude Design pour explorer et prototyper, avec des maquettes où chaque état se montre d’un clic ; Figma reste la source de vérité.' },
+      { title: 'Faire trancher', text: 'Une synthèse par sujet : avant/après, décisions à prendre avec ma recommandation, besoins back-end.' },
+      { title: 'Cadrer', text: 'Un lot = un ticket Linear en anglais : tableau récapitulatif, une section par point, une définition de « terminé ».' },
+      { title: 'Livrer et valider', text: 'Un commit par écran, vérifié à trois largeurs ; typecheck, lint et tests avant la pull request.' },
+    ],
+    learnedLabel: 'Ce que le front-end m’a appris',
+    learned: [
+      { title: 'Une architecture en couches', text: 'Interface, Server Actions, services, repositories : savoir où vit chaque responsabilité avant de toucher au code.' },
+      { title: 'Pas de correctif ad hoc', text: 'Tout correctif s’appuie sur un pattern existant ; une erreur échoue bruyamment plutôt que d’être masquée.' },
+      { title: 'Rendu serveur et client', text: 'Comprendre et corriger les erreurs d’hydratation de React 19 et Next.js 16.' },
+    ],
+  },
+  next: { title: 'Delaveine', text: 'Une boutique de mode, sur tous les écrans' },
+};
+
+export type QuestixContent = typeof questixFr;
