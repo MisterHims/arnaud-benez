@@ -19,6 +19,9 @@ import { MajitvStudy } from './MajitvStudy';
 import { identityEn } from '@/src/content/works/identity/en';
 import { identityFr } from '@/src/content/works/identity/fr';
 import { IdentityStudy } from './IdentityStudy';
+import { vocajobEn } from '@/src/content/works/vocajob/en';
+import { vocajobFr } from '@/src/content/works/vocajob/fr';
+import { VocajobStudy } from './VocajobStudy';
 
 interface StudyEntry {
   meta: (locale: Locale) => { title: string; description: string; image: string; back: string };
@@ -68,5 +71,12 @@ export const STUDIES: Partial<Record<CaseStudySlug, StudyEntry>> = {
       return { ...c.meta, back: c.back };
     },
     render: (locale) => <IdentityStudy c={locale === 'en' ? identityEn : identityFr} />,
+  },
+  vocajob: {
+    meta: (locale) => {
+      const c = locale === 'en' ? vocajobEn : vocajobFr;
+      return { ...c.meta, back: c.back };
+    },
+    render: (locale) => <VocajobStudy c={locale === 'en' ? vocajobEn : vocajobFr} />,
   },
 };
