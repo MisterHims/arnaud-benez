@@ -1,0 +1,51 @@
+/* ================================================
+   WORK CARDS: hover and keyboard focus
+   (Claude Design mockup "Réalisations", same durations and curves)
+   .ab-wc: the card (a link once its page exists, focus-visible included)
+   .ab-wc-logo: small cards' logo pill, fades out
+   .ab-wc-reveal: small cards' title and tag, rise into place
+   Nothing moves with reduced motion: only the opacity changes stay.
+   ================================================ */
+
+.ab-wc img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
+}
+.ab-wc:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.ab-wc-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ab-wc:is(:hover, :focus-visible) .ab-wc-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.ab-wc-logo {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.ab-wc:is(:hover, :focus-visible) .ab-wc-logo {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Arrow button of the large cards (only on linked cards) */
+.ab-next {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.ab-next:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-wc img,
+  .ab-wc-reveal,
+  .ab-wc-logo {
+    transform: none !important;
+    transition-property: opacity;
+  }
+}

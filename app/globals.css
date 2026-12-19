@@ -23,6 +23,9 @@
 /* Service card illustrations: hover animation */
 @import '../styles/service-illustrations.css';
 
+/* Work cards: hover and keyboard focus */
+@import '../styles/work-cards.css';
+
 /* --- GRAYS: one subtle slate scale ---
    zinc / neutral / gray all point to the same cool gray (Tailwind's
    lightness kept, a light slate tint added, stronger in the mid-tones), so

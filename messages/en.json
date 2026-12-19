@@ -204,20 +204,17 @@
   },
   "Works": {
     "title": "Works",
-    "metaDescription": "A selection of work: travel agency, component library, streaming, SaaS, e-commerce and recruitment.",
-    "subtitle": "Take a look at my showcase",
-    "categories": {
-      "travelAgency": "Travel Agency",
-      "library": "Component Library",
-      "streaming": "Streaming",
-      "saas": "SaaS",
-      "ecommerce": "E-commerce",
-      "recruitment": "Recruitment",
-      "collaboration": "Collaboration"
-    },
-    "allWorks": {
-      "title": "All my work",
-      "subtitle": "See the full portfolio"
+    "metaDescription": "A selection of work: SaaS, travel website, brand guidelines, component library and e-commerce.",
+    "subtitle": "A selection of my projects",
+    "cards": {
+      "questix": { "title": "Questix", "subtitle": "An app to run tabletop role-playing campaigns", "subtitleTablet": "Tabletop RPG campaign management", "tags": ["Case study", "SaaS product"], "tagsTablet": ["Case study", "SaaS"] },
+      "leclercSite": { "title": "The voyages.leclerc website", "subtitle": "Eight years of redesigns and continuous improvement", "subtitleTablet": "Eight years of continuous improvement", "tags": ["Case study", "E-commerce"] },
+      "leclercCharter": { "title": "The communication guidelines", "titleMobile": "The guidelines", "subtitle": "Art direction for more than 260 agencies", "subtitleTablet": "Art direction, 260+ agencies", "subtitleMobile": "Brand", "tags": ["Voyages E.Leclerc", "Brand"], "tagsTablet": ["Voyages E.Leclerc"], "tagsMobile": ["E.Leclerc"] },
+      "leclercTools": { "title": "Equipping the teams", "titleMobile": "The tools", "subtitle": "Emailing kits, video templates, live shopping, loader", "subtitleTablet": "Emailing, video, live shopping", "subtitleMobile": "Teams", "tags": ["Voyages E.Leclerc", "Tools"], "tagsTablet": ["Voyages E.Leclerc"], "tagsMobile": ["E.Leclerc"] },
+      "heroui": { "title": "HeroUI", "tag": "Component library" },
+      "delaveine": { "title": "Delaveine", "pill": "delaveine", "tag": "E-commerce" },
+      "identity": { "title": "My identity", "tag": "Personal project" },
+      "all": { "title": "All my work", "subtitle": "See the full portfolio", "subtitleMobile": "Full portfolio" }
     },
     "trustedBy": "They trusted me"
   },

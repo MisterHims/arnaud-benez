@@ -204,20 +204,17 @@
   },
   "Works": {
     "title": "Réalisations",
-    "metaDescription": "Une sélection de réalisations : agence de voyage, bibliothèque de composants, streaming, SaaS, e-commerce et recrutement.",
+    "metaDescription": "Une sélection de réalisations : SaaS, site de voyage, charte de marque, bibliothèque de composants et e-commerce.",
     "subtitle": "Une sélection de mes projets",
-    "categories": {
-      "travelAgency": "Agence de voyages",
-      "library": "Bibliothèque de composants",
-      "streaming": "Streaming",
-      "saas": "SaaS",
-      "ecommerce": "E-commerce",
-      "recruitment": "Recrutement",
-      "collaboration": "Collaboration"
-    },
-    "allWorks": {
-      "title": "Toutes mes réalisations",
-      "subtitle": "Voir le portfolio complet"
+    "cards": {
+      "questix": { "title": "Questix", "subtitle": "Application de gestion de campagnes de jeu de rôle", "subtitleTablet": "Gestion de campagnes de jeu de rôle", "tags": ["Étude de cas", "Produit SaaS"], "tagsTablet": ["Étude de cas", "SaaS"] },
+      "leclercSite": { "title": "Le site voyages.leclerc", "subtitle": "Huit ans de refontes et d’amélioration continue", "subtitleTablet": "Huit ans d’amélioration continue", "tags": ["Étude de cas", "E-commerce"] },
+      "leclercCharter": { "title": "La charte de communication", "titleMobile": "La charte", "subtitle": "Direction artistique pour plus de 260 agences", "subtitleTablet": "Direction artistique, plus de 260 agences", "subtitleMobile": "Marque", "tags": ["Voyages E.Leclerc", "Marque"], "tagsTablet": ["Voyages E.Leclerc"], "tagsMobile": ["E.Leclerc"] },
+      "leclercTools": { "title": "Outiller les équipes", "titleMobile": "Les outils", "subtitle": "Kits emailing, templates vidéo, live shopping, loader", "subtitleTablet": "Emailing, vidéo, live shopping", "subtitleMobile": "Équipes", "tags": ["Voyages E.Leclerc", "Outils"], "tagsTablet": ["Voyages E.Leclerc"], "tagsMobile": ["E.Leclerc"] },
+      "heroui": { "title": "HeroUI", "tag": "Bibliothèque de composants" },
+      "delaveine": { "title": "Delaveine", "pill": "delaveine", "tag": "E-commerce" },
+      "identity": { "title": "Mon identité", "tag": "Projet personnel" },
+      "all": { "title": "Toutes mes réalisations", "subtitle": "Voir le portfolio complet", "subtitleMobile": "Portfolio complet" }
     },
     "trustedBy": "Ils m’ont fait confiance"
   },

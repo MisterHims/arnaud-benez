@@ -31,13 +31,13 @@ export const TrustedBy = () => {
   const reduceMotion = usePrefersReducedMotion();
 
   // Scrolled frame by frame (not a CSS animation, whose pause is instant):
-  // hovering a logo eases the speed down to 0, leaving it eases it back up
+  // hovering the band eases the speed down to 0, leaving it eases it back up
   const bandRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const inView = useInView(bandRef);
   const x = useMotionValue(0);
   const speed = useRef(0);
-  const [hoveringLogo, setHoveringLogo] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const [groupWidth, setGroupWidth] = useState(0);
 
   useEffect(() => {
@@ -57,39 +57,26 @@ export const TrustedBy = () => {
     const delta = lastTime.current === null ? 0 : Math.min(time - lastTime.current, 100);
     lastTime.current = time;
     if (!inView || !groupWidth) return;
-    const target = reduceMotion || hoveringLogo ? 0 : SPEED;
+    const target = reduceMotion || hovering ? 0 : SPEED;
     speed.current += (target - speed.current) * (1 - Math.exp(-delta / SPEED_EASING));
     let next = x.get() - (speed.current * delta) / 1000;
     if (next <= -groupWidth) next += groupWidth; // seamless loop (group B repeats group A)
     x.set(next);
   });
 
-  const logoProps = {
-    onMouseEnter: () => setHoveringLogo(true),
-    onMouseLeave: () => setHoveringLogo(false),
-    // Phones: logos 70% of their size (zoom, unlike scale, shrinks their
-    // layout box too, so the gaps stay as designed)
-    className: 'shrink-0 opacity-50 hover:opacity-100 transition-opacity duration-300 max-md:[zoom:0.7]',
-  };
-
   return (
-    <div className="relative isolate w-full flex flex-col items-center pt-20 md:pt-24 pb-4 overflow-hidden">
-      {/* No rectangular band (its hard top / bottom edges cut the page): a
-          soft elliptical glow behind the logos, fading out in every direction */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 55% 50% at 50% 58%, rgba(255,255,255,0.04), transparent 70%)' }}
-      />
+    <div className="relative w-full flex flex-col items-center pt-20 md:pt-24 pb-4 overflow-hidden">
 
       <h3 className="type-heading-lg text-secondary mb-14 md:mb-16 text-center px-4">
         {t('trustedBy')}
       </h3>
 
-      {/* Moving content (WCAG 2.2.2): pauses while a logo is hovered, and
+      {/* Moving content (WCAG 2.2.2): pauses while the band is hovered, and
           stays still for visitors who asked for reduced motion */}
       <div
         ref={bandRef}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
         className="relative w-full overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
@@ -98,7 +85,8 @@ export const TrustedBy = () => {
       >
 
         <motion.div className="flex w-max" style={{ x }}>
-          {/* Group A, then group B (identical, for the seamless loop) */}
+          {/* The list, then its copy (hidden from screen readers), for the
+              seamless loop. Logos in white at 50%, each at its own height */}
           {(['a', 'b'] as const).map((group) => (
             <div
               key={group}
@@ -106,8 +94,10 @@ export const TrustedBy = () => {
               aria-hidden={group === 'b' ? true : undefined}
               className="flex items-center gap-16 md:gap-32 xl:gap-64 pr-16 md:pr-32 xl:pr-64"
             >
-              {[...TRUSTED_LOGOS, ...TRUSTED_LOGOS].map((logo, index) => (
-                <div key={`${group}-${index}`} {...logoProps}>
+              {TRUSTED_LOGOS.map((logo) => (
+                // Phones: logos at 70% of their size (zoom, unlike scale,
+                // shrinks their layout box too, so the gaps stay as designed)
+                <div key={`${group}-${logo.name}`} className="shrink-0 opacity-50 max-md:[zoom:0.7]">
                   <Logo name={logo.name} role="img" aria-label={logo.label} className={`${logo.className} text-white`} />
                 </div>
               ))}
