@@ -13,6 +13,9 @@ import { DelaveineStudy } from './DelaveineStudy';
 import { herouiEn } from '@/src/content/works/heroui/en';
 import { herouiFr } from '@/src/content/works/heroui/fr';
 import { HerouiStudy } from './HerouiStudy';
+import { majitvEn } from '@/src/content/works/majitv/en';
+import { majitvFr } from '@/src/content/works/majitv/fr';
+import { MajitvStudy } from './MajitvStudy';
 
 interface StudyEntry {
   meta: (locale: Locale) => { title: string; description: string; image: string; back: string };
@@ -48,5 +51,12 @@ export const STUDIES: Partial<Record<CaseStudySlug, StudyEntry>> = {
       return { ...c.meta, back: c.back };
     },
     render: (locale) => <HerouiStudy c={locale === 'en' ? herouiEn : herouiFr} />,
+  },
+  majitv: {
+    meta: (locale) => {
+      const c = locale === 'en' ? majitvEn : majitvFr;
+      return { ...c.meta, back: c.back };
+    },
+    render: (locale) => <MajitvStudy c={locale === 'en' ? majitvEn : majitvFr} />,
   },
 };

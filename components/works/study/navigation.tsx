@@ -25,11 +25,17 @@ export const ChapterCards = ({ items, accent }: { items: { id: string; chapter: 
  * "Next case study" at the bottom of a study: a link once that study is
  * published, the same panel without a link (nor arrow) until then.
  */
-export const NextStudy = async ({ slug, title, text }: { slug: CaseStudySlug; title: string; text: string }) => {
+export const NextStudy = async ({ slug, title, text, kind = 'study' }: {
+  slug: CaseStudySlug;
+  title: string;
+  text: string;
+  /** "Next case study", or "Next project" (a personal or volunteer project) */
+  kind?: 'study' | 'project';
+}) => {
   const t = await getTranslations('CaseStudy');
   const content = (
     <div className="flex flex-col gap-2">
-      <span className="block text-xs uppercase tracking-[0.12em] font-medium text-gray-400">{t('nextStudy')}</span>
+      <span className="block text-xs uppercase tracking-[0.12em] font-medium text-gray-400">{kind === 'project' ? t('nextProject') : t('nextStudy')}</span>
       <span className="text-[28px] md:text-4xl font-extrabold tracking-[-0.02em] text-heading">{title}</span>
       <span className="text-base font-light text-gray-400">{text}</span>
     </div>

@@ -53,12 +53,15 @@ export interface RoleDetail {
 }
 
 /** Facts column beside the hero visual: role (with details), period, team, tools */
-export const StudyFacts = ({ role, details, items, toolsLabel, tools }: {
+export const StudyFacts = ({ role, details, items, toolsLabel, tools, followedLabel, followed }: {
   role?: { label: string; value: string };
   details?: RoleDetail[];
   items: { label: string; value: string }[];
   toolsLabel: string;
   tools: string[];
+  /** A second list of tags (designs followed) */
+  followedLabel?: string;
+  followed?: string[];
 }) => (
   <div className="flex flex-col gap-5">
     {role && <div className="flex flex-col gap-1 pt-4 border-t border-divider">
@@ -84,6 +87,12 @@ export const StudyFacts = ({ role, details, items, toolsLabel, tools }: {
       <span className="text-[11px] uppercase tracking-[0.12em] font-medium text-gray-400">{toolsLabel}</span>
       <span className="flex flex-wrap gap-1.5 mt-1">{tools.map((tool) => <ToolTag key={tool}>{tool}</ToolTag>)}</span>
     </div>
+    {followedLabel && followed && (
+      <div className="flex flex-col gap-1 pt-4 border-t border-divider">
+        <span className="text-[11px] uppercase tracking-[0.12em] font-medium text-gray-400">{followedLabel}</span>
+        <span className="flex flex-wrap gap-1.5 mt-1">{followed.map((item) => <ToolTag key={item}>{item}</ToolTag>)}</span>
+      </div>
+    )}
   </div>
 );
 
