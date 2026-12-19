@@ -93,7 +93,8 @@
 .ab-tab {
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
-.ab-tab:hover {
+/* Inactive tabs only: the active one stays black on its white pill */
+.ab-tab:not([aria-selected="true"]):hover {
   color: #ffffff;
 }
 

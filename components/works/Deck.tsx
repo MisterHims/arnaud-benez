@@ -133,7 +133,7 @@ export const Deck = ({
               onClick={() => go(i)}
               className={cn(
                 'ab-tab px-4 py-2 rounded-full text-[13px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-white/60',
-                i === index ? 'bg-white text-black hover:text-black' : 'bg-transparent text-[#9ca3af]'
+                i === index ? 'bg-white text-black' : 'bg-transparent text-[#9ca3af]'
               )}
             >
               {slide.label}
