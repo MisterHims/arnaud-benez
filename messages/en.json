@@ -218,6 +218,27 @@
     },
     "trustedBy": "They trusted me"
   },
+  "CaseStudy": {
+    "close": "Close",
+    "previous": "Previous visual",
+    "next": "Next visual",
+    "enlarge": "Enlarge the visual",
+    "enlargeShort": "Enlarge",
+    "enlargeItem": "Enlarge: {label}",
+    "slideshow": "slideshow",
+    "pause": "Pause the video",
+    "play": "Play the video",
+    "backToPortfolio": "Back to the portfolio",
+    "allWorks": "All my work",
+    "readCaseStudy": "Read the case study",
+    "caseStudy": "Case study",
+    "nextStudy": "Next case study",
+    "toc": "Page contents",
+    "ctaTitle": "Got a project in mind?",
+    "ctaText": "A job, a project or just a chat: I’m always open to talk.",
+    "ctaContact": "Let’s talk",
+    "ctaCv": "Download my resume"
+  },
   "Contact": {
     "title": "Contact",
     "metaDescription": "A project, a question? Get in touch with Arnaud Benez, UI/UX Designer and Front-End Developer near Paris, France.",

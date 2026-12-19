@@ -17,6 +17,16 @@ export const routing = defineRouting({
     '/works': { fr: '/realisations', en: '/works' },
     '/contact': '/contact',
     '/legal': { fr: '/mentions-legales', en: '/legal-notice' },
+    // Works pages (app/[locale]/case-studies): the full portfolio and one page
+    // per case study, under the Works section's slug in each language
+    '/case-studies/all': { fr: '/realisations/tout', en: '/works/all' },
+    '/case-studies/voyages-leclerc': { fr: '/realisations/voyages-leclerc', en: '/works/voyages-leclerc' },
+    '/case-studies/questix': { fr: '/realisations/questix', en: '/works/questix' },
+    '/case-studies/delaveine': { fr: '/realisations/delaveine', en: '/works/delaveine' },
+    '/case-studies/heroui': { fr: '/realisations/heroui', en: '/works/heroui' },
+    '/case-studies/majitv': { fr: '/realisations/majitv', en: '/works/majitv' },
+    '/case-studies/identity': { fr: '/realisations/identite', en: '/works/identity' },
+    '/case-studies/vocajob': { fr: '/realisations/vocajob', en: '/works/vocajob' },
   },
 });
 

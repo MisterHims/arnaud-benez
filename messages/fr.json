@@ -218,6 +218,27 @@
     },
     "trustedBy": "Ils m’ont fait confiance"
   },
+  "CaseStudy": {
+    "close": "Fermer",
+    "previous": "Visuel précédent",
+    "next": "Visuel suivant",
+    "enlarge": "Agrandir le visuel",
+    "enlargeShort": "Agrandir",
+    "enlargeItem": "Agrandir : {label}",
+    "slideshow": "diaporama",
+    "pause": "Mettre la vidéo en pause",
+    "play": "Lire la vidéo",
+    "backToPortfolio": "Retour au portfolio",
+    "allWorks": "Toutes les réalisations",
+    "readCaseStudy": "Lire l’étude de cas",
+    "caseStudy": "Étude de cas",
+    "nextStudy": "Étude suivante",
+    "toc": "Sommaire de la page",
+    "ctaTitle": "Un projet en tête ?",
+    "ctaText": "Un poste, une mission ou simplement envie d’échanger : je suis toujours ouvert à la discussion.",
+    "ctaContact": "Parlons-en",
+    "ctaCv": "Télécharger mon CV"
+  },
   "Contact": {
     "title": "Contact",
     "metaDescription": "Un projet, une question ? Contactez Arnaud Benez, UI/UX Designer et développeur front-end dans le Val-de-Marne.",

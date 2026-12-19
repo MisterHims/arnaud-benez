@@ -1,0 +1,174 @@
+/* ================================================
+   WORKS PAGES (full portfolio, case studies): hover and keyboard focus
+   Same durations and curves as the Claude Design mockups (ab-* classes).
+   Keyboard focus gets the hover effect; nothing moves with reduced motion
+   (only colors and opacities change).
+   ================================================ */
+
+/* Cards (links or not): lift, brighter border, image zoom */
+.ab-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.ab-card:is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+.ab-zoom img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
+}
+.ab-card:is(:hover, :focus-visible) .ab-zoom img {
+  transform: scale(1.04);
+}
+
+/* Text links with an arrow: the arrow moves forward */
+.ab-arrow svg {
+  transition: transform 0.25s ease;
+}
+:is(.ab-arrow, .ab-card):is(:hover, :focus-visible) .ab-arrow svg,
+.ab-arrow:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
+}
+
+/* "Back" link: lighter, the arrow moves back */
+.ab-arrow-back {
+  transition: color 0.2s ease;
+}
+.ab-arrow-back:is(:hover, :focus-visible) {
+  color: #ffffff;
+}
+.ab-arrow-back svg {
+  transition: transform 0.25s ease;
+}
+.ab-arrow-back:is(:hover, :focus-visible) svg {
+  transform: translateX(-4px);
+}
+
+/* Filled button ("Read the case study"): white, the arrow nudges */
+.ab-btn {
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.ab-btn:is(:hover, :focus-visible) {
+  background: #ffffff;
+}
+.ab-btn svg {
+  transition: transform 0.25s ease;
+}
+.ab-btn:is(:hover, :focus-visible) svg {
+  transform: translateX(3px);
+}
+
+/* Slideshows: crossfade, brighter border, prev / next shown on hover */
+.ab-slide {
+  transition: opacity 0.6s ease;
+}
+.ab-shot {
+  transition: border-color 0.3s ease;
+}
+.ab-shot:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.ab-reveal {
+  opacity: 0;
+  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+}
+.ab-shot:is(:hover, :focus-within) .ab-reveal {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ab-reveal {
+    opacity: 1;
+  }
+}
+.ab-nav {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.ab-nav:is(:hover, :focus-visible) {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.06);
+}
+.ab-thumb:is(:hover, :focus-visible) {
+  opacity: 1 !important;
+}
+.ab-tab {
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.ab-tab:hover {
+  color: #ffffff;
+}
+
+/* "Also made" tiles: lift, zoom, "Enlarge" pill */
+.ab-mos .ab-mos-v {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+.ab-mos:is(:hover, :focus-within) .ab-mos-v {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+.ab-mos:is(:hover, :focus-within) .ab-zoom img {
+  transform: scale(1.04);
+}
+.ab-mos-zoom {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.ab-mos:is(:hover, :focus-within) .ab-mos-zoom {
+  opacity: 1;
+  transform: none;
+}
+.ab-mos figcaption span:first-child {
+  transition: color 0.2s ease;
+}
+.ab-mos:hover figcaption span:first-child {
+  color: #ffffff;
+}
+@media (hover: none) {
+  .ab-mos-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lightbox buttons */
+.ab-lb-btn {
+  transition: background 0.2s ease;
+}
+.ab-lb-btn:is(:hover, :focus-visible) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* "Next case study" block */
+.ab-next {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.ab-next:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ab-next-arrow {
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.ab-next:is(:hover, :focus-visible) .ab-next-arrow {
+  background: #ffffff;
+  color: #000000;
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-card,
+  .ab-card:is(:hover, :focus-visible),
+  .ab-zoom img,
+  .ab-arrow svg,
+  .ab-arrow-back svg,
+  .ab-btn svg,
+  .ab-nav,
+  .ab-mos .ab-mos-v,
+  .ab-mos-zoom,
+  .ab-next-arrow {
+    transform: none !important;
+  }
+  .ab-slide {
+    transition: none;
+  }
+}

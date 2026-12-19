@@ -26,14 +26,17 @@ const FOCUS_HOLD = 400;
  * - phones (below md): a menu button opening the sections full screen.
  * It slides away while scrolling down (room for the content) and comes back
  * as soon as the visitor scrolls up, when they are likely looking for it.
+ *
+ * `page`: on a secondary page (Works pages), there from the top, with that
+ * page's section underlined; its links lead back to the home sections.
  */
-export const SiteNav = () => {
+export const SiteNav = ({ page }: { page?: SectionId } = {}) => {
   const t = useTranslations();
   const locale = useLocale();
   const reduceMotion = usePrefersReducedMotion();
-  const [pastHero, setPastHero] = useState(false);
+  const [pastHero, setPastHero] = useState(page !== undefined);
   const [hidden, setHidden] = useState(false);
-  const [active, setActive] = useState<SectionId | null>(null);
+  const [active, setActive] = useState<SectionId | null>(page ?? null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -49,8 +52,8 @@ export const SiteNav = () => {
       const first = document.getElementById(SECTION_IDS[0]);
       // Arriving on Who I Am (scrolling down) keeps it hidden: it shows up
       // on the first scroll up
-      setPastHero(!!first && first.getBoundingClientRect().top <= 1);
-      setActive(currentSection());
+      setPastHero(page !== undefined || (!!first && first.getBoundingClientRect().top <= 1));
+      setActive(page ?? currentSection());
       // Direction, with some tolerance (no flicker on tiny moves)
       const delta = y - lastY;
       lastY = y;
@@ -76,7 +79,7 @@ export const SiteNav = () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [page]);
 
   // Keyboard focus landing under the bar (Shift+Tab scrolls up, which brings
   // the bar back right over the focused element): the bar steps aside.
@@ -123,8 +126,10 @@ export const SiteNav = () => {
     };
   }, [menuOpen]);
 
-  // Real links (shareable, work without JS), smoothly scrolled with JS
+  // Real links (shareable, work without JS), smoothly scrolled with JS when
+  // the section is on this page (on a secondary page, they just navigate)
   const goTo = (e: MouseEvent, id: SectionId) => {
+    if (!document.getElementById(id)) return;
     e.preventDefault();
     setMenuOpen(false);
     const behavior: ScrollBehavior = reduceMotion ? 'auto' : 'smooth';
