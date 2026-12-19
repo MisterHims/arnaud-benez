@@ -27,3 +27,10 @@ export const PUBLISHED_CASE_STUDIES: readonly CaseStudySlug[] = [];
 export const ALL_WORKS_PUBLISHED = false;
 
 export const isPublished = (slug: CaseStudySlug) => PUBLISHED_CASE_STUDIES.includes(slug);
+
+/**
+ * Personal and open source work, presented as "projects" rather than case
+ * studies (as in the full portfolio): the closing block says "Next project"
+ * when it leads to one of them
+ */
+export const PROJECT_SLUGS: readonly CaseStudySlug[] = ['identity', 'heroui'];

@@ -16,6 +16,9 @@ import { HerouiStudy } from './HerouiStudy';
 import { majitvEn } from '@/src/content/works/majitv/en';
 import { majitvFr } from '@/src/content/works/majitv/fr';
 import { MajitvStudy } from './MajitvStudy';
+import { identityEn } from '@/src/content/works/identity/en';
+import { identityFr } from '@/src/content/works/identity/fr';
+import { IdentityStudy } from './IdentityStudy';
 
 interface StudyEntry {
   meta: (locale: Locale) => { title: string; description: string; image: string; back: string };
@@ -58,5 +61,12 @@ export const STUDIES: Partial<Record<CaseStudySlug, StudyEntry>> = {
       return { ...c.meta, back: c.back };
     },
     render: (locale) => <MajitvStudy c={locale === 'en' ? majitvEn : majitvFr} />,
+  },
+  identity: {
+    meta: (locale) => {
+      const c = locale === 'en' ? identityEn : identityFr;
+      return { ...c.meta, back: c.back };
+    },
+    render: (locale) => <IdentityStudy c={locale === 'en' ? identityEn : identityFr} />,
   },
 };

@@ -183,7 +183,7 @@ export const MajitvStudy = ({ c }: { c: MajitvContent }) => {
         </div>
       </StudySection>
 
-      <NextStudy slug={nextCaseStudy('majitv')} title={c.next.title} text={c.next.text} kind="project" />
+      <NextStudy slug={nextCaseStudy('majitv')} title={c.next.title} text={c.next.text} />
     </>
   );
 };

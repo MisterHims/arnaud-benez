@@ -1,12 +1,16 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { caseStudyHref, isPublished, type CaseStudySlug } from '@/src/data/caseStudies';
+import { caseStudyHref, isPublished, PROJECT_SLUGS, type CaseStudySlug } from '@/src/data/caseStudies';
 import { ArrowIcon } from '../icons';
 import type { Accent } from './blocks';
 
 /** Cards leading to the chapters of the page (in-page anchors) */
 export const ChapterCards = ({ items, accent }: { items: { id: string; chapter: string; title: string; text: string }[]; accent: Accent }) => (
-  <div className={items.length === 4 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14' : 'grid grid-cols-1 md:grid-cols-3 gap-4 mt-14'}>
+  <div className={
+    items.length === 5 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-14'
+      : items.length === 4 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14'
+        : 'grid grid-cols-1 md:grid-cols-3 gap-4 mt-14'
+  }>
     {items.map((item) => (
       <a
         key={item.id}
@@ -25,17 +29,11 @@ export const ChapterCards = ({ items, accent }: { items: { id: string; chapter: 
  * "Next case study" at the bottom of a study: a link once that study is
  * published, the same panel without a link (nor arrow) until then.
  */
-export const NextStudy = async ({ slug, title, text, kind = 'study' }: {
-  slug: CaseStudySlug;
-  title: string;
-  text: string;
-  /** "Next case study", or "Next project" (a personal or volunteer project) */
-  kind?: 'study' | 'project';
-}) => {
+export const NextStudy = async ({ slug, title, text }: { slug: CaseStudySlug; title: string; text: string }) => {
   const t = await getTranslations('CaseStudy');
   const content = (
     <div className="flex flex-col gap-2">
-      <span className="block text-xs uppercase tracking-[0.12em] font-medium text-gray-400">{kind === 'project' ? t('nextProject') : t('nextStudy')}</span>
+      <span className="block text-xs uppercase tracking-[0.12em] font-medium text-gray-400">{PROJECT_SLUGS.includes(slug) ? t('nextProject') : t('nextStudy')}</span>
       <span className="text-[28px] md:text-4xl font-extrabold tracking-[-0.02em] text-heading">{title}</span>
       <span className="text-base font-light text-gray-400">{text}</span>
     </div>
