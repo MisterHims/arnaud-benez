@@ -21,10 +21,10 @@ export const nextCaseStudy = (slug: CaseStudySlug): CaseStudySlug =>
  * cards and links leading to it show without a link (no dead end while the
  * pages are being integrated); its URL still works.
  */
-export const PUBLISHED_CASE_STUDIES: readonly CaseStudySlug[] = [];
+export const PUBLISHED_CASE_STUDIES: readonly CaseStudySlug[] = CASE_STUDY_SLUGS;
 
 /** Whether the "All my work" page is linked from the rest of the site */
-export const ALL_WORKS_PUBLISHED = false;
+export const ALL_WORKS_PUBLISHED = true;
 
 export const isPublished = (slug: CaseStudySlug) => PUBLISHED_CASE_STUDIES.includes(slug);
 

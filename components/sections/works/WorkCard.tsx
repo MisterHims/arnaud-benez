@@ -1,8 +1,9 @@
 import Image from 'next/image';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/ui/Logo';
 import { cn } from '@/lib/utils';
+import { ALL_WORKS_PUBLISHED, caseStudyHref, isPublished } from '@/src/data/caseStudies';
 import type { WorkCardData, WorkCardId, WorkCardSize } from '@/src/data/works';
 
 /**
@@ -88,7 +89,8 @@ const Arrow = ({ size }: { size: number }) => (
  * pointer cursor and no arrow button (hover effects kept).
  */
 export const WorkCard = ({ card, texts }: { card: WorkCardData; texts: WorkCardTexts }) => {
-  const linked = Boolean(card.published && card.href);
+  const { to, hash } = card;
+  const linked = to === 'all' ? ALL_WORKS_PUBLISHED : to !== undefined && isPublished(to);
   const className = cn(
     'ab-wc relative block overflow-hidden border-2 bg-zinc-900 no-underline',
     SIZE[card.size],
@@ -115,9 +117,8 @@ export const WorkCard = ({ card, texts }: { card: WorkCardData; texts: WorkCardT
     </>
   );
 
-  return linked
-    // Final routes come with the pages (typed pathnames)
-    ? <Link href={card.href as ComponentProps<typeof Link>['href']} className={className}>{content}</Link>
+  return linked && to
+    ? <Link href={{ pathname: to === 'all' ? '/case-studies/all' : caseStudyHref(to), hash }} className={className}>{content}</Link>
     : <div className={className}>{content}</div>;
 };
 

@@ -73,8 +73,22 @@ export const useSectionUrl = (initialSection?: SectionId) => {
   // While scrolling: reflect the current section in the URL and the title
   useEffect(() => {
     let frame = 0;
+    // A link to another page was followed: replacing the URL while Next.js
+    // loads that page would cancel the navigation, so the sync stops there
+    let leaving = false;
+    const sectionPaths = new Set([getPathname({ locale, href: '/' }), ...SECTION_IDS.map((id) => getPathname({ locale, href: `/${id}` }))]);
+    const onClick = (e: MouseEvent) => {
+      // Not defaultPrevented: Next.js's Link prevents the browser navigation
+      // to run its own. Links to the sections themselves are left out below
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.('a[href]');
+      if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== '_self')) return;
+      const url = new URL(link.href);
+      if (url.origin === window.location.origin && !sectionPaths.has(url.pathname)) leaving = true;
+    };
     const sync = () => {
       frame = 0;
+      if (leaving) return;
       const section = currentSection();
       const path = getPathname({ locale, href: section ? `/${section}` : '/' });
       if (path === window.location.pathname) return;
@@ -90,8 +104,10 @@ export const useSectionUrl = (initialSection?: SectionId) => {
       if (!frame) frame = requestAnimationFrame(sync);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('click', onClick);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('click', onClick);
       cancelAnimationFrame(frame);
     };
   }, [locale, t]);
