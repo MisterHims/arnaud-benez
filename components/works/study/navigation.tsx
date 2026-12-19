@@ -6,7 +6,7 @@ import type { Accent } from './blocks';
 
 /** Cards leading to the chapters of the page (in-page anchors) */
 export const ChapterCards = ({ items, accent }: { items: { id: string; chapter: string; title: string; text: string }[]; accent: Accent }) => (
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14">
+  <div className={items.length === 4 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14' : 'grid grid-cols-1 md:grid-cols-3 gap-4 mt-14'}>
     {items.map((item) => (
       <a
         key={item.id}
