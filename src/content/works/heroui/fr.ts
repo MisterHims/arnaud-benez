@@ -11,7 +11,7 @@ export const herouiFr = {
   back: 'Toutes les réalisations',
   kicker: { label: 'Open source', tags: ['React', 'Bibliothèque de composants'] },
   title: 'HeroUI, une bibliothèque mise à l’épreuve',
-  lead: 'Contributeur bénévole de HeroUI, anciennement NextUI : des stress tests et des échanges avec son fondateur, Junior Garcia, des bugs reproduits sur de vrais appareils, et une documentation corrigée là où elle cassait les installations.',
+  lead: 'Contributeur bénévole de HeroUI, anciennement NextUI : des stress tests et des échanges avec son fondateur, Junior Garcia, des bugs reproduits sur de vrais appareils et une documentation corrigée là où elle cassait les installations.',
   summary: [
     { label: 'En bref', text: 'Tester une bibliothèque React très utilisée, remonter ses bugs et corriger sa documentation.' },
     { label: 'Le défi', text: 'Trouver ce qui casse là où personne ne regarde : sur de vrais appareils, dans de vrais projets.' },
@@ -46,6 +46,21 @@ export const herouiFr = {
       { value: 'YC', label: 'soutenu par Y Combinator' },
     ],
     statsNote: 'Chiffres affichés sur heroui.com, relevés en novembre 2026.',
+  },
+  library: {
+    chapter: 'Aperçu',
+    name: 'Le design system',
+    title: 'La bibliothèque en images',
+    lead: 'Des couleurs sémantiques plutôt qu’une palette brute, un thème qui se règle une fois et suit sur le web comme sur le mobile, et des composants accessibles construits sur React Aria. C’est ce socle que je mettais à l’épreuve.',
+    // Order and layout fixed by the study's gallery (see HerouiStudy)
+    images: [
+      { src: img('theme-web-mobile.png'), label: 'Un même thème sur le web et le mobile (React et React Native)' },
+      { src: img('couleurs-semantiques.png'), label: 'Des couleurs sémantiques, déclinées en clair et en sombre' },
+      { src: img('calendrier-couleur.png'), label: 'Calendrier et sélecteur de couleur' },
+      { src: img('plage-de-dates.png'), label: 'Sélection d’une plage de dates (RangeCalendar)' },
+      { src: img('doc-select.png'), label: 'La page Select de la documentation actuelle. En 2023, j’avais corrigé sa version d’alors (PR #1509)' },
+    ],
+    source: 'Captures de heroui.com, décembre 2026. Le design system et les composants sont l’œuvre de l’équipe HeroUI ; ma contribution est détaillée dans les chapitres suivants.',
   },
   tests: {
     chapter: 'Chapitre 1',

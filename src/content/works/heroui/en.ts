@@ -49,6 +49,20 @@ export const herouiEn: HerouiContent = {
     ],
     statsNote: 'Figures shown on heroui.com, taken in November 2026.',
   },
+  library: {
+    chapter: 'Overview',
+    name: 'The design system',
+    title: 'The library in pictures',
+    lead: 'Semantic colors rather than a raw palette, a theme you set once that follows on the web as on mobile, and accessible components built on React Aria. That is the foundation I was putting to the test.',
+    images: [
+      { src: img('theme-web-mobile.png'), label: 'One theme on the web and on mobile (React and React Native)' },
+      { src: img('couleurs-semantiques.png'), label: 'Semantic colors, in light and dark' },
+      { src: img('calendrier-couleur.png'), label: 'Calendar and color picker' },
+      { src: img('plage-de-dates.png'), label: 'Selecting a date range (RangeCalendar)' },
+      { src: img('doc-select.png'), label: 'The Select page of the current documentation. In 2023, I had fixed its earlier version (PR #1509)' },
+    ],
+    source: 'Screenshots from heroui.com, December 2026. The design system and the components are the work of the HeroUI team; my contribution is detailed in the following chapters.',
+  },
   tests: {
     chapter: 'Chapter 1',
     name: 'The tests',

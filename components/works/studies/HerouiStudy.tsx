@@ -1,11 +1,12 @@
+import { cn } from '@/lib/utils';
 import { nextCaseStudy } from '@/src/data/caseStudies';
 import type { HerouiContent } from '@/src/content/works/heroui/fr';
 import { ArrowIcon } from '../icons';
 import {
-  BlockLabel, ChapterHeading, FactsCard, Note, Prose, StepGrid, StudyFacts, StudyLead, StudySection,
+  BlockLabel, Caption, ChapterHeading, FactsCard, Note, Prose, StepGrid, StudyFacts, StudyLead, StudySection,
   StudyTitle, Summary, TextWithAside, ToolTag, type Accent,
 } from '../study/blocks';
-import { ZoomImage } from '../study/media';
+import { ZoomImage, type ZoomSlide } from '../study/media';
 import { NextStudy } from '../study/navigation';
 
 const ACCENT: Accent = { text: '#8fbaf5', soft: 'rgba(47,128,237,0.14)' };
@@ -23,9 +24,25 @@ const ExternalLink = ({ href, children }: { href: string; children: string }) =>
   </a>
 );
 
-/** HeroUI: three chapters (#tests, #documentation, #retiens) */
+/**
+ * Gallery of "The library in pictures", in the order of the content's images:
+ * 12 columns on desktop (7 + 5, 5 + 7, then the documentation full width),
+ * 2 on tablet (the documentation still full width), 1 on phones. Literal
+ * classes, so Tailwind generates them.
+ */
+const LIBRARY_LAYOUT: { span: string; height: string; sizes: string; slide: Pick<ZoomSlide, 'fit' | 'pos' | 'bg'> }[] = [
+  { span: 'lg:col-span-7', height: 'h-[240px] md:h-[300px] lg:h-[400px]', sizes: '(min-width: 1024px) 670px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#050608' } },
+  { span: 'lg:col-span-5', height: 'h-[240px] md:h-[300px] lg:h-[400px]', sizes: '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#030405' } },
+  { span: 'lg:col-span-5', height: 'h-[240px] md:h-[300px]', sizes: '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'cover', bg: '#0a1a3a' } },
+  { span: 'lg:col-span-7', height: 'h-[180px] md:h-[300px]', sizes: '(min-width: 1024px) 670px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#050608' } },
+  { span: 'md:col-span-2 lg:col-span-12', height: 'h-[280px] md:h-[400px] lg:h-[440px]', sizes: '(min-width: 1152px) 1152px, 100vw', slide: { fit: 'cover', pos: 'center top', bg: '#000000' } },
+];
+
+/** HeroUI: the library in pictures (#produit), then three chapters (#tests, #documentation, #retiens) */
 export const HerouiStudy = ({ c }: { c: HerouiContent }) => {
-  const { project, tests, docs, lessons } = c;
+  const { project, library, tests, docs, lessons } = c;
+  // One lightbox series for the five screenshots
+  const librarySlides: ZoomSlide[] = library.images.map((image, i) => ({ ...image, ...LIBRARY_LAYOUT[i].slide }));
   const upcoming = tests.upcoming.draft ? null : tests.upcoming;
 
   return (
@@ -62,6 +79,20 @@ export const HerouiStudy = ({ c }: { c: HerouiContent }) => {
           ))}
         </div>
         <span className="block mt-2.5 text-xs text-gray-500">{project.statsNote}</span>
+      </StudySection>
+
+      {/* Overview - The library in pictures */}
+      <StudySection id="produit" className="md:mb-[140px]">
+        <ChapterHeading chapter={library.chapter} name={library.name} title={library.title} lead={library.lead} accent={ACCENT} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6">
+          {librarySlides.map((slide, i) => (
+            <figure key={slide.src} className={cn('flex flex-col gap-2.5', LIBRARY_LAYOUT[i].span)}>
+              <ZoomImage group={librarySlides} index={i} sizes={LIBRARY_LAYOUT[i].sizes} className={cn('rounded-2xl', LIBRARY_LAYOUT[i].height)} />
+              <Caption className="leading-[1.5]">{slide.label}</Caption>
+            </figure>
+          ))}
+        </div>
+        <span className="block mt-3.5 text-xs text-gray-500">{library.source}</span>
       </StudySection>
 
       {/* Chapter 1 - The tests */}
