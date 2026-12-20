@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 import { nextCaseStudy } from '@/src/data/caseStudies';
 import type { HerouiContent } from '@/src/content/works/heroui/fr';
@@ -25,24 +26,26 @@ const ExternalLink = ({ href, children }: { href: string; children: string }) =>
 );
 
 /**
- * Gallery of "The library in pictures", in the order of the content's images:
- * 12 columns on desktop (7 + 5, 5 + 7, then the documentation full width),
- * 2 on tablet (the documentation still full width), 1 on phones. Literal
- * classes, so Tailwind generates them.
+ * Gallery of "The library in pictures": the content's four images, two rows
+ * of two. Each image keeps its aspect ratio and, within a row, the columns
+ * are sized in proportion to those ratios, so both images share one height
+ * (no empty bands). The files are 2x WebP, served as is (no re-encoding,
+ * no smaller variants).
  */
-const LIBRARY_LAYOUT: { span: string; height: string; sizes: string; slide: Pick<ZoomSlide, 'fit' | 'pos' | 'bg'> }[] = [
-  { span: 'lg:col-span-7', height: 'h-[240px] md:h-[300px] lg:h-[400px]', sizes: '(min-width: 1024px) 670px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#050608' } },
-  { span: 'lg:col-span-5', height: 'h-[240px] md:h-[300px] lg:h-[400px]', sizes: '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#030405' } },
-  { span: 'lg:col-span-5', height: 'h-[240px] md:h-[300px]', sizes: '(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'cover', bg: '#0a1a3a' } },
-  { span: 'lg:col-span-7', height: 'h-[180px] md:h-[300px]', sizes: '(min-width: 1024px) 670px, (min-width: 768px) 50vw, 100vw', slide: { fit: 'contain', bg: '#050608' } },
-  { span: 'md:col-span-2 lg:col-span-12', height: 'h-[280px] md:h-[400px] lg:h-[440px]', sizes: '(min-width: 1152px) 1152px, 100vw', slide: { fit: 'cover', pos: 'center top', bg: '#000000' } },
-];
+const LIBRARY_SIZES = [
+  { width: 2304, height: 1400, aspect: 'aspect-[2304/1400]' },
+  { width: 1360, height: 1228, aspect: 'aspect-[1360/1228]' },
+  { width: 1784, height: 1400, aspect: 'aspect-[1784/1400]' },
+  { width: 1280, height: 920, aspect: 'aspect-[1280/920]' },
+] as const;
+const LIBRARY_ROWS = [[0, 1], [2, 3]] as const;
 
 /** HeroUI: the library in pictures (#produit), then three chapters (#tests, #documentation, #retiens) */
 export const HerouiStudy = ({ c }: { c: HerouiContent }) => {
   const { project, library, tests, docs, lessons } = c;
-  // One lightbox series for the five screenshots
-  const librarySlides: ZoomSlide[] = library.images.map((image, i) => ({ ...image, ...LIBRARY_LAYOUT[i].slide }));
+  // One lightbox series for the four screenshots
+  const librarySlides: ZoomSlide[] = library.images.map((image) => ({ ...image, bg: '#050608', unoptimized: true }));
+  const ratio = (i: number) => LIBRARY_SIZES[i].width / LIBRARY_SIZES[i].height;
   const upcoming = tests.upcoming.draft ? null : tests.upcoming;
 
   return (
@@ -84,12 +87,22 @@ export const HerouiStudy = ({ c }: { c: HerouiContent }) => {
       {/* Overview - The library in pictures */}
       <StudySection id="produit" className="md:mb-[140px]">
         <ChapterHeading chapter={library.chapter} name={library.name} title={library.title} lead={library.lead} accent={ACCENT} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6">
-          {librarySlides.map((slide, i) => (
-            <figure key={slide.src} className={cn('flex flex-col gap-2.5', LIBRARY_LAYOUT[i].span)}>
-              <ZoomImage group={librarySlides} index={i} sizes={LIBRARY_LAYOUT[i].sizes} className={cn('rounded-2xl', LIBRARY_LAYOUT[i].height)} />
-              <Caption className="leading-[1.5]">{slide.label}</Caption>
-            </figure>
+        {/* 28px between rows (and between stacked images on phones), 16px
+            between the two images of a row */}
+        <div className="flex flex-col gap-7">
+          {LIBRARY_ROWS.map((row) => (
+            <div
+              key={row.join('-')}
+              className="grid grid-cols-1 md:grid-cols-(--library-cols) gap-x-4 gap-y-7 items-start"
+              style={{ '--library-cols': row.map((i) => `minmax(0, ${ratio(i).toFixed(4)}fr)`).join(' ') } as CSSProperties}
+            >
+              {row.map((i) => (
+                <figure key={librarySlides[i].src} className="flex flex-col gap-2.5 min-w-0">
+                  <ZoomImage group={librarySlides} index={i} className={cn('rounded-2xl', LIBRARY_SIZES[i].aspect)} />
+                  <Caption className="leading-[1.5]">{librarySlides[i].label}</Caption>
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
         <span className="block mt-3.5 text-xs text-gray-500">{library.source}</span>

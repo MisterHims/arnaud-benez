@@ -52,13 +52,12 @@ export const herouiFr = {
     name: 'Le design system',
     title: 'La bibliothèque en images',
     lead: 'Des couleurs sémantiques plutôt qu’une palette brute, un thème qui se règle une fois et suit sur le web comme sur le mobile, et des composants accessibles construits sur React Aria. C’est ce socle que je mettais à l’épreuve.',
-    // Order and layout fixed by the study's gallery (see HerouiStudy)
+    // Two rows of two, in this order (layout in HerouiStudy)
     images: [
-      { src: img('theme-web-mobile.png'), label: 'Un même thème sur le web et le mobile (React et React Native)' },
-      { src: img('couleurs-semantiques.png'), label: 'Des couleurs sémantiques, déclinées en clair et en sombre' },
-      { src: img('calendrier-couleur.png'), label: 'Calendrier et sélecteur de couleur' },
-      { src: img('plage-de-dates.png'), label: 'Sélection d’une plage de dates (RangeCalendar)' },
-      { src: img('doc-select.png'), label: 'La page Select de la documentation actuelle. En 2023, j’avais corrigé sa version d’alors (PR #1509)' },
+      { src: img('theme-web-mobile.webp'), label: 'Un même thème sur le web et le mobile (React et React Native)' },
+      { src: img('couleurs-semantiques.webp'), label: 'Des couleurs sémantiques, déclinées en clair et en sombre' },
+      { src: img('doc-select.webp'), label: 'La page Select de la documentation actuelle. En 2023, j’avais corrigé sa version d’alors (PR #1509)' },
+      { src: img('calendrier-couleur.webp'), label: 'Calendrier et sélecteur de couleur' },
     ],
     source: 'Captures de heroui.com, décembre 2026. Le design system et les composants sont l’œuvre de l’équipe HeroUI ; ma contribution est détaillée dans les chapitres suivants.',
   },

@@ -12,6 +12,8 @@ export interface LightboxSlide {
   label: string;
   /** Background behind a contained image (white for print documents) */
   bg?: string;
+  /** Served as is, without Next.js optimization (already optimized files) */
+  unoptimized?: boolean;
 }
 
 interface OpenOptions {
@@ -144,6 +146,7 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
                 alt={slide.label}
                 fill
                 sizes="100vw"
+                unoptimized={slide.unoptimized}
                 className="object-contain rounded-lg"
                 style={slide.bg ? { background: 'transparent' } : undefined}
               />

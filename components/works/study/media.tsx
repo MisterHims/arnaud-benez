@@ -100,11 +100,11 @@ export const ZoomImage = ({ group, index, className, alt = '', sizes = '(min-wid
   return (
     <div className="relative">
       <div className={cn('ab-zoom ab-shot relative overflow-hidden border border-divider', className)} style={{ background: slide.bg ?? '#0b0d10' }}>
-        <Image src={slide.src} alt={alt} fill sizes={sizes} style={{ objectFit: slide.fit ?? 'cover', objectPosition: slide.pos ?? 'center' }} />
+        <Image src={slide.src} alt={alt} fill sizes={sizes} unoptimized={slide.unoptimized} style={{ objectFit: slide.fit ?? 'cover', objectPosition: slide.pos ?? 'center' }} />
       </div>
       <button
         type="button"
-        onClick={() => lightbox.open(group.map(({ src, label, bg }) => ({ src, label, bg })), index)}
+        onClick={() => lightbox.open(group.map(({ src, label, bg, unoptimized }) => ({ src, label, bg, unoptimized })), index)}
         aria-label={t('enlargeItem', { label: slide.label })}
         className="ab-zoomin absolute inset-0 z-2 rounded-xl cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
       />
